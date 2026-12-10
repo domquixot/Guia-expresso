@@ -52,12 +52,13 @@ def ler(caminho):
     return meta, texto[m.end():].strip()
 
 
-LOGO_ICONE = """<svg class="logo-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffc400"/><path d="M23 6 11 22h8l-3 12 13-17h-8l2-11z" fill="#111"/></svg>"""
+LOGO_ICONE = """<svg class="logo-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#6b2f40"/><path d="M23 6 11 22h8l-3 12 13-17h-8l2-11z" fill="#fff"/></svg>"""
 
 
 def logo(cls=""):
-    return (f'<a class="logo {cls}" href="/" aria-label="{E(SITE["nome"])}">{LOGO_ICONE}'
-            '<span class="logo-nome">guia<b>expresso</b></span></a>')
+    return (f'<a class="logo {cls}" href="/" aria-label="{E(SITE["nome"])}">'
+            '<span class="logo-txt"><span class="logo-nome">E<span class="logo-o">x</span>PRESSO</span>'
+            '<span class="logo-sub">GUIA DE FINANÇAS &amp; DIREITOS</span></span></a>')
 
 
 def ad_slot(pos="meio"):
@@ -81,7 +82,8 @@ def capa_svg(a):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
             f'<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient></defs>'
             '<rect width="400" height="400" fill="url(#g)"/><circle cx="330" cy="70" r="120" fill="#fff" opacity=".1"/>'
-            f'<text x="200" y="255" font-size="170" text-anchor="middle">{c["emoji"]}</text></svg>')
+            f'<text x="200" y="225" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="{max(34, min(64, 760 // max(1, len(c["nome"]))))}" fill="#fff" text-anchor="middle" letter-spacing="2">{E(c["nome"].upper())}</text>'
+            '<rect x="150" y="262" width="100" height="10" fill="#fff" opacity=".55"/></svg>')
 
 
 def head(titulo, descricao, url, extra="", noindex=False, ads=True):
@@ -103,7 +105,7 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True):
 <title>{E(titulo)}</title>
 <meta name="description" content="{E(descricao)}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#0a2d8f">
+<meta name="theme-color" content="#6b2f40">
 <link rel="canonical" href="{BASE}{url}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{E(titulo)}">
@@ -111,8 +113,9 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True):
 <meta property="og:url" content="{BASE}{url}">
 <meta property="og:site_name" content="{E(SITE['nome'])}">
 <meta property="og:locale" content="pt_BR">
+<link rel="preload" href="/assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 {ads_js}{ga}{extra}
 </head>
 """

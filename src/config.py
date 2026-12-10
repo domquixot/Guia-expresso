@@ -21,17 +21,17 @@ SITE = {
 
 # Categorias (nichos). Para ligar o 2º nicho, mude "ativo" de tecnologia para True.
 CATEGORIAS = [
-    {"slug": "fgts", "cores": ["#0b5cff", "#0a2d8f"], "emoji": "🏦", "nome": "FGTS", "nicho": "financas", "ativo": True,
+    {"slug": "fgts", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "🏦", "nome": "FGTS", "nicho": "financas", "ativo": True,
      "descricao": "Saldo, saque-aniversário, saque-rescisão e todas as situações em que você pode sacar o FGTS."},
-    {"slug": "seguro-desemprego", "cores": ["#00a859", "#00703c"], "emoji": "☂️", "nome": "Seguro-desemprego", "nicho": "financas", "ativo": True,
+    {"slug": "seguro-desemprego", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "☂️", "nome": "Seguro-desemprego", "nicho": "financas", "ativo": True,
      "descricao": "Quem tem direito, quantas parcelas, valores e como dar entrada no seguro-desemprego."},
-    {"slug": "beneficios", "cores": ["#ff7a00", "#d84a00"], "emoji": "💰", "nome": "Benefícios", "nicho": "financas", "ativo": True,
+    {"slug": "beneficios", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "💰", "nome": "Benefícios", "nicho": "financas", "ativo": True,
      "descricao": "Bolsa Família, CadÚnico, BPC, PIS/Pasep, valores a receber e outros benefícios."},
-    {"slug": "imposto-de-renda", "cores": ["#7b2ff7", "#4a148c"], "emoji": "🦁", "nome": "Imposto de Renda", "nicho": "financas", "ativo": True,
+    {"slug": "imposto-de-renda", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "🦁", "nome": "Imposto de Renda", "nicho": "financas", "ativo": True,
      "descricao": "Quem declara, restituição, malha fina e deduções do Imposto de Renda."},
-    {"slug": "direitos", "cores": ["#e11d48", "#9f1239"], "emoji": "⚖️", "nome": "Direitos do trabalhador", "nicho": "financas", "ativo": True,
+    {"slug": "direitos", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "⚖️", "nome": "Direitos do trabalhador", "nicho": "financas", "ativo": True,
      "descricao": "Rescisão, férias, 13º salário e direitos de quem trabalha com carteira assinada."},
     # 2º nicho (desligado até ter conteúdo)
-    {"slug": "tecnologia", "cores": ["#0ea5e9", "#075985"], "emoji": "📱", "nome": "Tecnologia", "nicho": "tecnologia", "ativo": False,
+    {"slug": "tecnologia", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "📱", "nome": "Tecnologia", "nicho": "tecnologia", "ativo": False,
      "descricao": "Reviews e comparativos de projetores, fones, mouses, teclados e notebooks."},
 ]
