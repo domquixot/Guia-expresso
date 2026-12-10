@@ -2,7 +2,7 @@
 SITE = {
     "nome": "Guia Expresso",
     "dominio": "guiaexpresso.com.br",          # trocar pelo domínio registrado
-    "descricao": "Guias simples sobre FGTS, seguro-desemprego, benefícios, Imposto de Renda e direitos do trabalhador.",
+    "descricao": "Simples e rápido: tudo que você precisa saber hoje sobre dinheiro.",
     "email": "contato@guiaexpresso.com.br",    # criar com Cloudflare Email Routing (grátis)
     "adsense_client": "",                      # ex.: "ca-pub-1234567890123456" (deixe vazio até aprovar)
     "ga_id": "",                               # opcional: Google Analytics, ex.: "G-XXXXXXX"

@@ -113,6 +113,10 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True):
 <meta property="og:url" content="{BASE}{url}">
 <meta property="og:site_name" content="{E(SITE['nome'])}">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=5">
@@ -423,7 +427,7 @@ def build():
         if c["ativo"] and lista:
             secoes += (f'<section class="editoria"><h2 class="editoria-titulo" style="--cor:{c["cores"][0]}"><a href="/{c["slug"]}/">{c["nome"]}</a></h2>'
                        f'{"".join(card(a) for a in lista[:4])}<a class="ver-mais" href="/{c["slug"]}/" style="color:{c["cores"][0]}">Ver tudo de {c["nome"]} &rarr;</a></section>')
-    home = head(f"{SITE['nome']}: FGTS, PIS, benefícios e direitos explicados", SITE["descricao"], "/",
+    home = head(f"{SITE['nome']}: simples e rápido", SITE["descricao"], "/",
                 f'<link rel="alternate" type="application/rss+xml" title="{E(SITE["nome"])}" href="/feed.xml">') + cabecalho() + f"""
 <main class="home">
   <h1 class="sr">{E(SITE['nome'])}: FGTS, PIS, benefícios e direitos explicados</h1>
