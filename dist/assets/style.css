@@ -176,3 +176,51 @@ th{border-bottom:2px solid var(--preto);font-weight:800}
 .tag-direitos{color:#e11d48!important}
 .texto{font-size:1.06rem}
 .texto p{margin:0 0 1.05em}
+
+/* ===== v5: vinho + cinza (2 cores), fontes Roboto/Montserrat ===== */
+@font-face{font-family:Roboto;font-weight:300;font-display:swap;src:url(/assets/fonts/roboto-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(/assets/fonts/roboto-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Roboto;font-weight:700;font-display:swap;src:url(/assets/fonts/roboto-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Roboto;font-weight:800 900;font-display:swap;src:url(/assets/fonts/roboto-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Roboto Condensed";font-weight:700;font-display:swap;src:url(/assets/fonts/roboto-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:300;font-display:swap;src:url(/assets/fonts/montserrat-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(/assets/fonts/montserrat-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(/assets/fonts/montserrat-latin-800-normal.woff2) format("woff2")}
+:root{--vinho:#6b2f40;--vinho-esc:#4a1f2c;--cinza:#5f5f5f;--cinza-claro:#ecebeb;--linha:#e2e0e1;--fundo:#f3f2f2;--preto:#2a2a2a;--suave:#5f5f5f;--azul:var(--vinho);--verde:var(--vinho);--amarelo:var(--vinho)}
+body{font-family:Roboto,Arial,sans-serif}
+h1,h2,h3,.manchete h2,.item h3,.post h1{font-family:Roboto,Arial,sans-serif}
+/* topo branco com logo vinho, faixa cinza de editorias */
+.topo{background:#fff;border-bottom:1px solid var(--linha)}
+.topo-in{height:76px}
+.menu-btn span{background:var(--vinho)}
+.logo-txt{display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo-nome{font-family:Montserrat,Arial,sans-serif;font-weight:800;color:var(--vinho);font-size:1.75rem;letter-spacing:.06em;line-height:1;display:inline-flex;align-items:flex-start}
+.logo-o{font-size:.6em;line-height:1;margin:0 .05em;padding-bottom:.1em;border-bottom:.17em solid currentColor;margin-top:.04em}
+.logo-sub{font-family:Montserrat,Arial,sans-serif;font-weight:300;color:var(--cinza);font-size:.52rem;letter-spacing:.2em;margin-top:5px}
+.logo-claro .logo-nome{color:#fff}.logo-claro .logo-sub{color:#cfcfcf}
+.hoje{color:var(--cinza)}
+.editorias{background:var(--cinza-claro);border-bottom:0}
+.editorias a{color:var(--preto)!important;font-family:"Roboto Condensed",Roboto,sans-serif;text-transform:uppercase;font-size:.95rem;letter-spacing:.06em}
+.editorias a:hover{color:var(--vinho)!important}
+/* títulos das matérias em vinho */
+.manchete h2 a,.manchete.principal h2 a,.item h3,.post h1,.leia a,.numerada a,.indice a{color:var(--vinho)!important}
+.texto h2,.titulo-secao,.cat-topo h1{color:var(--vinho)}
+.titulo-secao{border-bottom-color:var(--vinho)}
+.kicker,.post .tag,.tag-fgts,.tag-seguro-desemprego,.tag-beneficios,.tag-imposto-de-renda,.tag-direitos{color:var(--cinza)!important}
+.editoria-titulo{border-bottom-color:var(--vinho)!important}.editoria-titulo a,.ver-mais{color:var(--vinho)!important}
+.cat-topo{border-bottom-color:var(--vinho)}
+.topicos li::before{background:var(--vinho)!important}
+.numerada b{color:var(--cinza)}
+.selo-novo{background:var(--vinho);color:#fff}
+.resposta{border-left-color:var(--vinho);background:var(--cinza-claro)}
+.alerta{border-left-color:var(--vinho)}
+.leia span{color:var(--cinza)}
+.cta,.barra-cta a{background:var(--vinho)}.cta:hover{background:var(--vinho-esc)}
+.sh-wa{color:var(--preto)!important}
+.consulta{background:#fff!important;color:var(--vinho);border:1px solid var(--linha);border-left:4px solid var(--vinho)}
+.consulta-ico{display:none}
+.indice{border-top-color:var(--vinho)}
+th{border-bottom-color:var(--vinho)}
+.rodape{background:#2f2f2f}
+.cookie button{background:var(--vinho)}
+.home .ad,.ad-vazio{background:var(--fundo)}
