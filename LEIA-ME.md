@@ -2,10 +2,9 @@
 
 Site estático em HTML puro. `src/` é a fonte, `dist/` é o que vai para o ar.
 
-## Atualizar o site na Cloudflare
-1. dash.cloudflare.com > Workers & Pages > projeto do site (delicate-queen-3479).
-2. Envie uma nova versão com o conteúdo de `guiaexpresso-dist.zip` (o mesmo jeito de quando subiu a 1ª vez).
-3. Abra guiaexpresso.com.br e recarregue (no celular, feche e abra a aba).
+## Publicação automática (desde 10/12/2026)
+Repositório GitHub domquixot/guia-expresso, ligado ao Cloudflare Pages (pasta de saída `dist`, sem comando de build).
+Cada push na `main` publica sozinho. Posts diários: tarefa agendada às 7:13 (Brasília), temas em `calendario.md`.
 
 ## Rodar o build
     python3 src/build.py
