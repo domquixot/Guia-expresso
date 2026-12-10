@@ -96,6 +96,9 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True):
         ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={SITE["ga_id"]}"></script>'
               f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}"
               f"gtag('js',new Date());gtag('config','{SITE['ga_id']}');</script>")
+    if SITE.get("cf_beacon"):
+        ga += ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+               f"data-cf-beacon='{{\"token\": \"{SITE['cf_beacon']}\"}}'></script>")
     robots = "noindex,follow" if noindex else "index,follow,max-image-preview:large"
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">

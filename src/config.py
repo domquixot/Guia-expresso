@@ -5,7 +5,8 @@ SITE = {
     "descricao": "Simples e rápido: tudo que você precisa saber hoje sobre dinheiro.",
     "email": "contato@guiaexpresso.com.br",    # criar com Cloudflare Email Routing (grátis)
     "adsense_client": "",                      # ex.: "ca-pub-1234567890123456" (deixe vazio até aprovar)
-    "ga_id": "",                               # opcional: Google Analytics, ex.: "G-XXXXXXX"
+    "ga_id": "",
+    "cf_beacon": "3c7d85aa43bf48d4b8bc5bd3f907800f",   # Cloudflare Web Analytics                               # opcional: Google Analytics, ex.: "G-XXXXXXX"
     "ano": 2026,
     # Ordem das "Mais lidas" / consultas rápidas (temas que mais vendem anúncio primeiro)
     "destaques": [
