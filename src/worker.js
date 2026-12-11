@@ -17,7 +17,7 @@ async function ptax(moeda, inicio, fim) {
   const url = `${OLINDA}CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)` +
     `?@moeda='${moeda}'&@dataInicial='${inicio}'&@dataFinalCotacao='${fim}'&$format=json&$top=100`;
   const r = await fetch(url, { headers: { accept: "application/json" }, cf: { cacheTtl: CACHE_SEG } });
-  if (!r.ok) throw new Error("BCB " + r.status);
+  if (!r.ok) throw new Error("BCB " + r.status + " " + (await r.text()).slice(0, 120));
   const j = await r.json();
   // o boletim mais recente do período (abertura, intermediários ou fechamento)
   const v = (j.value || []).reduce((a, b) => (!a || b.dataHoraCotacao > a.dataHoraCotacao ? b : a), null);
@@ -36,9 +36,10 @@ async function cotacoes(request, ctx) {
   const fim = dataBcb(hoje);
   const res = await Promise.allSettled(MOEDAS.map((m) => ptax(m, inicio, fim)));
   const moedas = {};
-  res.forEach((r, i) => { if (r.status === "fulfilled") moedas[MOEDAS[i]] = r.value; });
+  const erros = {};
+  res.forEach((r, i) => { if (r.status === "fulfilled") moedas[MOEDAS[i]] = r.value; else erros[MOEDAS[i]] = String(r.reason && r.reason.message || r.reason); });
   const ok = Object.keys(moedas).length > 0;
-  const corpo = JSON.stringify({ fonte: "Banco Central do Brasil (PTAX)", gerado: hoje.toISOString(), moedas });
+  const corpo = JSON.stringify({ fonte: "Banco Central do Brasil (PTAX)", gerado: hoje.toISOString(), moedas, ...(ok ? {} : { erros }) });
   const resp = new Response(corpo, {
     status: ok ? 200 : 502,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": ok ? `public, max-age=${CACHE_SEG}` : "no-store" },
