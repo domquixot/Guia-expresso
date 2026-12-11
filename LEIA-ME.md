@@ -21,4 +21,4 @@ Cada push na `main` publica sozinho. Posts diários: tarefa agendada às 7:13 (B
 - Páginas em `src/content/ferramentas/` com `tipo: ferramenta` (saem em /ferramentas/<arquivo>/). O código das calculadoras fica em `src/assets/ferramentas.js`.
 - Menu ("calculadoras"), rodapé, lateral dos artigos e sitemap incluem as ferramentas sozinhos (lista FERRAMENTAS em build.py).
 - Num artigo, `ferramenta: juros` ou `ferramenta: moeda` põe uma chamada para a calculadora no fim do texto.
-- Conversor: a cotação vem de /api/cotacoes, servida por `src/worker.js` (Worker da Cloudflare, só para /api/*), que lê a PTAX do Banco Central e guarda 30 min. Se falhar, o navegador usa a AwesomeAPI como reserva e mostra a fonte.
+- Conversor: a cotação vem de /api/cotacoes, servida por `src/worker.js` (Worker da Cloudflare, só para /api/*), que tenta a PTAX do Banco Central e guarda 30 min. O Banco Central recusa (403) pedidos vindos de servidores fora do Brasil; nesse caso o Worker usa a referência do Banco Central Europeu (Frankfurter) e o navegador do leitor tenta a PTAX direto. Último recurso: AwesomeAPI. A página sempre mostra a fonte e a data.

@@ -109,6 +109,24 @@
           pronto(t, 'cotação comercial (AwesomeAPI)', 'atualizada em ' + dataBr(ult));
         })['catch'](erro);
     };
+    var ptaxDireto = function () { // tenta a PTAX direto do Banco Central, a partir do navegador do leitor
+      var d2 = function (x) { return ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2) + '-' + x.getFullYear(); };
+      var hoje = new Date(), ini = new Date(hoje.getTime() - 10 * 864e5);
+      var lista = Object.keys(NOMES).filter(function (m) { return m !== 'BRL'; });
+      Promise.all(lista.map(function (m) {
+        return fetch('https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)' +
+          "?@moeda='" + m + "'&@dataInicial='" + d2(ini) + "'&@dataFinalCotacao='" + d2(hoje) + "'&$format=json&$top=100")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            var v = ((j && j.value) || []).reduce(function (a, b) { return !a || b.dataHoraCotacao > a.dataHoraCotacao ? b : a; }, null);
+            return v ? [m, v] : null;
+          })['catch'](function () { return null; });
+      })).then(function (res) {
+        var t = {}, usd = null;
+        res.forEach(function (x) { if (x) { t[x[0]] = { compra: x[1].cotacaoCompra, venda: x[1].cotacaoVenda }; if (x[0] === 'USD' || !usd) usd = x[1]; } });
+        if (usd) pronto(t, 'PTAX do Banco Central', 'boletim ' + String(usd.tipoBoletim || '').toLowerCase() + ' de ' + dataBr(usd.dataHoraCotacao));
+      });
+    };
     fetch('/api/cotacoes')
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) {
@@ -118,7 +136,10 @@
           if (m === 'USD' || !ult) ult = x;
         });
         if (!Object.keys(t).length) throw 0;
-        if (/europeu/i.test(j.fonte || '')) pronto(t, 'taxa de referência do Banco Central Europeu', 'de ' + dataBr(ult.dataHora).replace(/ às.*/, ''));
+        if (/europeu/i.test(j.fonte || '')) {
+          pronto(t, 'taxa de referência do Banco Central Europeu', 'de ' + dataBr(ult.dataHora).replace(/ às.*/, ''));
+          ptaxDireto();
+        }
         else pronto(t, 'PTAX do Banco Central', 'boletim ' + String(ult.boletim || '').toLowerCase() + ' de ' + dataBr(ult.dataHora));
       })['catch'](reserva);
     cv.addEventListener('input', conv);
