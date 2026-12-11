@@ -1,0 +1,88 @@
+<!--
+titulo: Conversor de moedas
+titulo_seo: Conversor de moedas: dólar, euro e libra hoje em reais | Guia Expresso
+descricao: Converta dólar, euro, libra e outras moedas para reais com a cotação PTAX do Banco Central. Veja a data da cotação e quanto fica com o IOF de 3,5%.
+data: 2026-12-11
+tipo: ferramenta
+autor: redacao
+relacionados: /imposto-de-renda/isencao-ate-5-mil/,/beneficios/valores-a-receber/,/direitos/13-salario-segunda-parcela/
+-->
+<div class="ferramenta">
+<form id="cv-form" novalidate>
+  <div class="campos">
+    <div class="campo cheio"><label for="cv-valor">Valor</label><input id="cv-valor" inputmode="decimal" autocomplete="off" value="100"></div>
+  </div>
+  <div class="cv-linha-moedas" style="margin-top:12px">
+    <div class="campo"><label for="cv-de">De</label><select id="cv-de">
+      <option value="USD" selected>Dólar americano (USD)</option><option value="EUR">Euro (EUR)</option><option value="GBP">Libra esterlina (GBP)</option>
+      <option value="BRL">Real (BRL)</option><option value="CAD">Dólar canadense (CAD)</option><option value="AUD">Dólar australiano (AUD)</option>
+      <option value="CHF">Franco suíço (CHF)</option><option value="JPY">Iene japonês (JPY)</option><option value="DKK">Coroa dinamarquesa (DKK)</option>
+      <option value="NOK">Coroa norueguesa (NOK)</option><option value="SEK">Coroa sueca (SEK)</option></select></div>
+    <button class="inverter" type="button" id="cv-inverter" aria-label="Inverter moedas">⇄</button>
+    <div class="campo"><label for="cv-para">Para</label><select id="cv-para">
+      <option value="BRL" selected>Real (BRL)</option><option value="USD">Dólar americano (USD)</option><option value="EUR">Euro (EUR)</option>
+      <option value="GBP">Libra esterlina (GBP)</option><option value="CAD">Dólar canadense (CAD)</option><option value="AUD">Dólar australiano (AUD)</option>
+      <option value="CHF">Franco suíço (CHF)</option><option value="JPY">Iene japonês (JPY)</option><option value="DKK">Coroa dinamarquesa (DKK)</option>
+      <option value="NOK">Coroa norueguesa (NOK)</option><option value="SEK">Coroa sueca (SEK)</option></select></div>
+  </div>
+  <button class="btn-calc" type="submit">Converter</button>
+</form>
+<div class="resultado" aria-live="polite">
+  <div class="res-rotulo">Resultado</div>
+  <div class="res-grande" id="cv-resultado">Carregando cotação…</div>
+  <p class="res-extra" id="cv-linha"></p>
+  <p class="res-extra" id="cv-iof" hidden></p>
+  <p class="cv-status" id="cv-status" hidden></p>
+  <p class="cv-fonte" id="cv-fonte"></p>
+  <details><summary>Ver todas as cotações</summary><div class="tabela-ferr"><table id="cv-tabela"></table></div></details>
+</div>
+</div>
+<!--fim-ferramenta-->
+
+<h2>Como funciona o conversor</h2>
+<p>Digite o valor, escolha as moedas e o resultado aparece na hora. Use o botão <strong>⇄</strong> para inverter a conta, por exemplo de reais para dólares. A cotação vem do <strong>Banco Central do Brasil</strong> (taxa PTAX) e a data e o horário do boletim usado aparecem logo abaixo do resultado.</p>
+<p>A conta usa a cotação de venda, a referência mais usada em contratos e na fatura do cartão. Quando uma das moedas é o real, o conversor também mostra uma estimativa com o IOF de 3,5%.</p>
+<div class="alerta"><p><strong>Valor de referência:</strong> o conversor mostra a cotação oficial do mercado. Bancos, cartões, casas de câmbio e contas internacionais cobram uma margem (o spread) e o IOF, então o valor que você paga é sempre um pouco maior.</p></div>
+
+<h2>O que é a PTAX</h2>
+<p>A PTAX é a taxa de câmbio oficial calculada pelo Banco Central. Ele consulta os bancos que negociam moeda quatro vezes por dia e tira a média. O primeiro boletim sai pela manhã e o de fechamento, que vale como cotação oficial do dia, por volta das 13h. Nos fins de semana e feriados não há boletim novo, e vale a última cotação divulgada.</p>
+<p>É essa taxa que aparece em contratos, na declaração do Imposto de Renda e, em muitos cartões, como base para converter as compras feitas fora do país.</p>
+
+[[AD]]
+
+<h2>Dólar comercial, turismo e PTAX: qual a diferença</h2>
+<div class="tabela"><table>
+<tr><th>Tipo</th><th>O que é</th></tr>
+<tr><td>Comercial</td><td>Cotação do mercado entre bancos e empresas. Muda a cada minuto.</td></tr>
+<tr><td>PTAX</td><td>Média oficial do Banco Central, calculada a partir do mercado. Muda poucas vezes ao dia.</td></tr>
+<tr><td>Turismo</td><td>Preço da moeda em espécie nas casas de câmbio. Inclui custos de transporte e o lucro da casa, por isso é mais caro.</td></tr>
+</table></div>
+
+<h2>Quanto custa pagar em moeda estrangeira</h2>
+<p>Pense na cotação como o preço de atacado e no valor da sua fatura como o preço de varejo. Entre os dois entram:</p>
+<ul>
+<li><strong>Spread:</strong> a margem que o banco ou a casa de câmbio cobra sobre a cotação. Varia de instituição para instituição.</li>
+<li><strong>IOF:</strong> imposto federal. Nas compras com cartão de crédito, débito ou pré-pago no exterior, a alíquota é de <strong>3,5%</strong>. A compra de moeda em espécie também paga IOF.</li>
+</ul>
+<p>Exemplo: uma compra de US$ 100 com o dólar a R$ 5,40 custa R$ 540 na cotação. Com 3,5% de IOF, vai a <strong>R$ 558,90</strong>, antes do spread do banco.</p>
+<p class="fonte">Exemplo ilustrativo. A cotação do dia está no conversor acima.</p>
+
+<h2>Dicas para gastar menos no câmbio</h2>
+<ul>
+<li>Compare o spread do seu cartão com o de contas internacionais antes da viagem.</li>
+<li>Comprar moeda aos poucos, ao longo de semanas, reduz o risco de pegar o pior dia.</li>
+<li>Nas maquininhas do exterior, prefira pagar na moeda local. Quando o terminal oferece converter para reais na hora, a taxa costuma ser pior.</li>
+<li>Guarde os comprovantes: a fatura pode vir com a cotação do dia do pagamento, e não da compra.</li>
+</ul>
+
+<h2>Perguntas frequentes</h2>
+<h3>A cotação do conversor é em tempo real?</h3>
+<p>Não. É a PTAX do Banco Central, que é atualizada em boletins ao longo do dia. O horário do boletim usado aparece abaixo do resultado. Se o Banco Central estiver fora do ar, o conversor usa uma cotação comercial de reserva e avisa qual é a fonte.</p>
+<h3>Por que o valor no banco é diferente?</h3>
+<p>Porque o banco soma o spread e o IOF à cotação de referência. O conversor serve para saber o valor justo da moeda e comparar ofertas.</p>
+<h3>Qual cotação usar na declaração do Imposto de Renda?</h3>
+<p>A Receita Federal usa as cotações do Banco Central. Para rendimentos e bens no exterior, as regras indicam a data e o tipo de cotação a usar em cada caso; confira no programa da declaração.</p>
+<h3>O conversor tem peso argentino ou yuan?</h3>
+<p>Por enquanto não. A PTAX do Banco Central é divulgada para dez moedas: dólar americano, euro, libra, dólar canadense, dólar australiano, franco suíço, iene e as coroas dinamarquesa, norueguesa e sueca.</p>
+<p>Quer ver quanto um dinheiro guardado pode render até a próxima viagem? Use a <a href="/ferramentas/calculadora-de-juros-compostos/">calculadora de juros compostos</a>.</p>
+<p class="fonte">Fonte da cotação: <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes" rel="nofollow">Banco Central do Brasil, cotações e boletins</a>.</p>

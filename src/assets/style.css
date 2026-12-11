@@ -229,3 +229,45 @@ th{border-bottom-color:var(--vinho)}
 .rodape{background:#2f2f2f}
 .cookie button{background:var(--vinho)}
 .home .ad,.ad-vazio{background:var(--fundo)}
+/* ferramentas (calculadoras) */
+.ferramenta{background:var(--cinza-claro);border-top:4px solid var(--vinho);border-radius:0 0 10px 10px;padding:18px 16px 20px;margin:18px 0 26px}
+.ferramenta form{margin:0}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.campo{display:flex;flex-direction:column;gap:4px;min-width:0}
+.campo.cheio{grid-column:1/-1}
+.campo label{font-size:.85rem;font-weight:700;color:var(--preto)}
+.campo input,.campo select{font:inherit;font-size:1.05rem;padding:11px 12px;border:1px solid #cfcfcf;border-radius:8px;background:#fff;color:var(--preto);width:100%;min-width:0}
+.campo input:focus,.campo select:focus{outline:2px solid var(--vinho);outline-offset:1px;border-color:var(--vinho)}
+.duplo{display:flex;gap:8px}.duplo input{flex:1 1 60%}.duplo select{flex:1 1 40%}
+.btn-calc{margin-top:16px;width:100%;background:var(--vinho);color:#fff;border:0;border-radius:8px;padding:15px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
+.btn-calc:hover{background:var(--vinho-esc)}
+.resultado{background:#fff;border-radius:8px;padding:16px;margin-top:16px;border:1px solid var(--linha)}
+.res-rotulo{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cinza);font-weight:700}
+.res-grande{font-size:clamp(1.8rem,8vw,2.4rem);font-weight:800;color:var(--vinho);line-height:1.1;margin:2px 0 10px;letter-spacing:-.02em;word-break:break-word}
+.res-linhas{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.95rem}
+.res-linhas strong{display:block;font-size:1.1rem;color:var(--preto)}
+.barra{height:12px;border-radius:6px;background:var(--vinho);overflow:hidden;margin:12px 0 4px}
+.barra span{display:block;height:100%;background:#b9b9b9}
+.legenda{font-size:.8rem;color:var(--suave);display:flex;gap:14px;flex-wrap:wrap}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.res-extra{font-size:.9rem;color:var(--suave);margin:10px 0 0}
+.tabela-ferr{max-height:340px;overflow:auto;margin-top:12px;font-size:.88rem}
+.tabela-ferr table,.texto .tabela-ferr table{width:100%;border-collapse:collapse}
+.tabela-ferr th,.tabela-ferr td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}
+.tabela-ferr th:first-child,.tabela-ferr td:first-child{text-align:left}
+.tabela-ferr th{position:sticky;top:0;background:#fff}
+.ferramenta details summary{cursor:pointer;font-weight:700;color:var(--vinho);margin-top:12px;font-size:.95rem}
+.inverter{align-self:end;background:#fff;border:1px solid #cfcfcf;border-radius:8px;padding:11px 14px;font:inherit;font-weight:800;color:var(--vinho);cursor:pointer}
+.cv-linha-moedas{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.cv-status{font-size:.95rem;color:var(--suave);margin:12px 0 0}
+.cv-fonte{font-size:.82rem;color:var(--suave);margin:12px 0 0;line-height:1.45}
+.lista-ferr{list-style:none;padding:0;margin:6px 0 0}
+.lista-ferr li{border-bottom:1px solid var(--linha)}
+.lista-ferr a{display:block;padding:10px 0;font-weight:700;text-decoration:none;color:var(--vinho)}
+.chamada-ferr{display:flex;gap:14px;align-items:center;border:1px solid var(--linha);border-left:4px solid var(--vinho);border-radius:8px;padding:14px 16px;margin:22px 0;text-decoration:none;color:var(--texto);line-height:1.4;font-size:.98rem}
+.chamada-ferr strong{color:var(--vinho)}
+.chamada-ferr:hover{background:var(--cinza-claro)}
+.chamada-ico{flex:none;width:42px;height:42px;border-radius:50%;background:var(--vinho);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem}
+.lista-chamadas .chamada-ferr{margin:14px 0}
+.meta-ferr{margin-top:18px}
+@media(max-width:480px){.campos{grid-template-columns:1fr}.res-linhas{grid-template-columns:1fr}.cv-linha-moedas{grid-template-columns:1fr}.inverter{justify-self:center}}

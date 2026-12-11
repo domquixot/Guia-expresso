@@ -9,9 +9,11 @@ data: 2026-12-07
 atualizado: 2026-12-08           (opcional)
 cta: Texto do botão|/link/        (opcional: botão de ação no topo, no fim e fixo no celular)
 capa: Texto curto da capa         (opcional: frase grande da imagem do card)
-tipo: artigo | pagina | funil     (padrão: artigo)
+tipo: artigo | pagina | funil | ferramenta  (padrão: artigo; ferramenta sai em /ferramentas/<arquivo>/)
 anuncios: nao                     (funil: página de entrada limpa, sem anúncio)
 autor: joao | redacao             (opcional: quem assina; sem o campo, vale a regra por categoria em config.py)
+ferramenta: juros | moeda         (artigo, opcional: caixa com link para a ferramenta no fim do texto)
+relacionados: /url/,/url/         (ferramenta, opcional: guias ligados, mostrados no fim da página)
 -->
 Marcadores: [[AD]] = anúncio · [[CTA Texto|/link/]] = botão grande · [[LEIA]] = caixa "Leia também"
 """
@@ -190,7 +192,7 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True, imagem=None)
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=7">
+<link rel="stylesheet" href="/assets/style.css?v=8">
 {ads_js}{ga}{extra}
 </head>
 """
@@ -198,6 +200,7 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True, imagem=None)
 
 def cabecalho():
     links = "".join(f'<a href="/{c["slug"]}/" style="color:{c["cores"][0]}">{c["nome"].lower()}</a>' for c in CATEGORIAS if c["ativo"])
+    links += '<a href="/ferramentas/">calculadoras</a>'
     return f"""<body>
 <header class="topo">
   <div class="wrap topo-in">
@@ -209,6 +212,7 @@ def cabecalho():
 <nav class="editorias"><div class="wrap editorias-in">{links}</div></nav>
 <div class="gaveta" onclick="if(event.target===this)document.body.classList.remove('menu-aberto')"><div class="gaveta-in">
   <a href="/">Início</a>{"".join(f'<a href="/{c["slug"]}/">{c["nome"]}</a>' for c in CATEGORIAS if c["ativo"])}
+  <a href="/ferramentas/">Calculadoras e ferramentas</a>
   <hr><a href="/sobre/">Sobre nós</a><a href="/contato/">Contato</a>
 </div></div>
 """
@@ -224,6 +228,7 @@ def rodape(sticky=""):
       <p class="aviso">Site independente, sem ligação com o governo federal, a Caixa, o INSS ou a Receita Federal. Todos os serviços oficiais são gratuitos: desconfie de quem cobra para liberar benefícios.</p>
     </div>
     <div><h4>Assuntos</h4><ul>{cats}</ul></div>
+    <div><h4>Ferramentas</h4><ul>{"".join(f'<li><a href="{u}">{E(n)}</a></li>' for u, n, _ in FERRAMENTAS)}</ul></div>
     <div><h4>Institucional</h4><ul>
       <li><a href="/sobre/">Sobre nós</a></li>
       <li><a href="/contato/">Contato</a></li>
@@ -242,6 +247,31 @@ def rodape(sticky=""):
 </body>
 </html>
 """
+
+
+# Ferramentas (páginas em content/ferramentas/). Ordem = ordem no menu, rodapé e caixas.
+FERRAMENTAS = [
+    ("/ferramentas/calculadora-de-juros-compostos/", "Calculadora de juros compostos", "juros"),
+    ("/ferramentas/conversor-de-moedas/", "Conversor de moedas", "moeda"),
+]
+FERR_TXT = {
+    "juros": ("Calculadora de juros compostos", "Simule quanto um valor rende com aportes mensais, mês a mês."),
+    "moeda": ("Conversor de moedas", "Dólar, euro e outras moedas em reais, com a cotação do Banco Central."),
+}
+
+
+def caixa_ferramentas(atual=None):
+    itens = "".join(f'<li><a href="{u}">{E(n)}</a></li>' for u, n, _ in FERRAMENTAS if u != atual)
+    return f'<div class="caixa"><h4 class="titulo-secao">Calculadoras</h4><ul class="lista-ferr">{itens}</ul></div>'
+
+
+def chamada_ferramenta(chave):
+    url = next((u for u, _, k in FERRAMENTAS if k == chave), None)
+    if not url:
+        return ""
+    nome, txt = FERR_TXT[chave]
+    return (f'<a class="chamada-ferr" href="{url}"><span class="chamada-ico">{"%" if chave == "juros" else "$"}</span>'
+            f'<span><strong>Faça a conta: {E(nome)}</strong><br>{E(txt)}</span></a>')
 
 
 def card(a, grande=False):
@@ -327,7 +357,10 @@ def preparar_corpo(a, leia):
     if a.get("cta"):
         t, l = a["cta"].split("|", 1)
         topo = botao(t, l)
-    if corpo.startswith('<div class="resposta">'):
+    if "<!--fim-ferramenta-->" in corpo:
+        fim = corpo.index("<!--fim-ferramenta-->")
+        corpo = corpo[:fim] + indice + corpo[fim:]
+    elif corpo.startswith('<div class="resposta">'):
         fim = corpo.index("</div>") + len("</div>")
         corpo = corpo[:fim] + topo + indice + corpo[fim:]
     else:
@@ -344,7 +377,7 @@ def build():
         shutil.copy(os.path.join(AQUI, "raiz", f), DIST)
     os.makedirs(os.path.join(DIST, "assets", "capas"), exist_ok=True)
 
-    artigos, paginas, funis = [], [], []
+    artigos, paginas, funis, ferramentas = [], [], [], []
     for raiz, _, arquivos in os.walk(CONTENT):
         for nome in sorted(arquivos):
             if not nome.endswith(".html"):
@@ -358,6 +391,9 @@ def build():
                 paginas.append(item)
             elif meta["tipo"] == "funil":
                 funis.append(item)
+            elif meta["tipo"] == "ferramenta":
+                item["url"] = f"/ferramentas/{os.path.basename(rel)}/"
+                ferramentas.append(item)
             else:
                 item["cat"] = rel.split("/")[0]
                 artigos.append(item)
@@ -420,6 +456,7 @@ def build():
     <div class="texto">
 {corpo}
     </div>
+    {chamada_ferramenta(a.get('ferramenta', ''))}
     {fim}
     {compartilhar(a['url'], a['titulo'])}
     {autor_box(a)}
@@ -430,6 +467,7 @@ def build():
   <aside class="lateral">
     {ad_slot('lateral')}
     <div class="caixa"><h4 class="titulo-secao">Mais lidas</h4><ol class="numerada">{lista_numerada(mais_lidos[:5])}</ol></div>
+    {caixa_ferramentas()}
     <div class="caixa"><h4 class="titulo-secao">Mais recentes</h4><div class="grade mini">{''.join(item_data(x) for x in [y for y in recentes_g if y is not a][:4])}</div></div>
   </aside>
 </main>
@@ -458,6 +496,67 @@ def build():
 </main>
 """ + rodape()
         escrever(f["url"], pagina)
+
+    # ---------- ferramentas (calculadoras) ----------
+    por_url = {a["url"]: a for a in artigos}
+    for f in ferramentas:
+        atual = f.get("atualizado", f["data"])
+        au = autor_de(f)
+        app = {"@context": "https://schema.org", "@type": "WebApplication", "name": f["titulo"], "description": f["descricao"],
+               "url": BASE + f["url"], "applicationCategory": "FinanceApplication", "operatingSystem": "Qualquer navegador",
+               "inLanguage": "pt-BR", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"},
+               "author": {"@type": au["tipo"], "name": au["nome"], "url": BASE + au["url"]},
+               "publisher": {"@type": "Organization", "name": SITE["nome"]}, "dateModified": atual}
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Início", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Calculadoras", "item": BASE + "/ferramentas/"},
+            {"@type": "ListItem", "position": 3, "name": f["titulo"]}]}
+        extra = (f'<script type="application/ld+json">{json.dumps(app, ensure_ascii=False)}</script>'
+                 f'<script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>'
+                 '<script src="/assets/ferramentas.js?v=1" defer></script>')
+        rel_urls = [u.strip() for u in f.get("relacionados", "").split(",") if u.strip()]
+        relacionados = [por_url[u] for u in rel_urls if u in por_url][:3]
+        corpo, _ = preparar_corpo(f, None)
+        titulo_seo = f.get("titulo_seo", f["titulo"])
+        pagina = head(titulo_seo, f["descricao"], f["url"], extra) + cabecalho() + f"""
+<main class="wrap layout">
+  <article class="post">
+    <nav class="migalhas"><a href="/">Início</a> › <a href="/ferramentas/">Calculadoras</a></nav>
+    <span class="tag">Calculadora grátis</span>
+    <h1>{E(f['titulo'])}</h1>
+    <p class="linha-fina">{E(f['descricao'])}</p>
+    <div class="texto">
+{corpo}
+    </div>
+    {compartilhar(f['url'], f['titulo'])}
+    <div class="meta meta-ferr">
+      <span class="autor-mini">{autor_foto(au, 34)}</span>
+      <span>Por <a href="{au['url']}">{E(au['nome'])}</a><br><small>Atualizado em {data_br(atual)}</small></span>
+    </div>
+    {autor_box(f)}
+    <p class="nota">Ferramenta gratuita e informativa. Os resultados são simulações e não são oferta nem recomendação de investimento. Viu algo errado? <a href="/contato/">Avise a gente</a>.</p>
+    {ad_slot('fim')}
+    {f'<section class="relacionados"><h2 class="titulo-secao">Guias relacionados</h2><div class="grade">{"".join(card(x) for x in relacionados)}</div></section>' if relacionados else ''}
+  </article>
+  <aside class="lateral">
+    {caixa_ferramentas(f['url'])}
+    <div class="caixa"><h4 class="titulo-secao">Mais lidas</h4><ol class="numerada">{lista_numerada(mais_lidos[:5])}</ol></div>
+  </aside>
+</main>
+""" + rodape()
+        escrever(f["url"], pagina)
+    if ferramentas:
+        lista_f = "".join(
+            f'<a class="chamada-ferr" href="{f["url"]}"><span class="chamada-ico">{"%" if "juros" in f["url"] else "$"}</span>'
+            f'<span><strong>{E(f["titulo"])}</strong><br>{E(f["descricao"])}</span></a>' for f in ferramentas)
+        hub = head(f"Calculadoras financeiras grátis | {SITE['nome']}",
+                   "Calculadora de juros compostos, conversor de moedas e outras ferramentas grátis para fazer as contas do seu dinheiro.",
+                   "/ferramentas/") + cabecalho() + f"""
+<main class="wrap estreito"><article class="post"><h1>Calculadoras e ferramentas</h1>
+<p class="linha-fina">Ferramentas grátis para fazer as contas do dia a dia, direto no celular.</p>
+<div class="lista-chamadas">{lista_f}</div></article></main>
+""" + rodape()
+        escrever("/ferramentas/", hub)
 
     # ---------- páginas institucionais ----------
     for p in paginas:
@@ -515,6 +614,7 @@ def build():
     <aside class="home-lateral">
       <div class="caixa"><h4 class="titulo-secao">Mais lidas</h4><ol class="numerada">{lista_numerada(mais_lidos[:5])}</ol></div>
       <nav class="atalhos">{consultas(mais_lidos[:4])}</nav>
+      {caixa_ferramentas()}
     </aside>
   </div>
   {ad_slot('faixa')}
@@ -550,6 +650,9 @@ def build():
     hoje = date.today().isoformat()
     urls = [("/", hoje), ("/ultimas/", hoje)] + [(f"/{c['slug']}/", hoje) for c in CATEGORIAS if c["ativo"]]
     urls += [(a["url"], a.get("atualizado", a["data"])) for a in artigos] + [(p["url"], p["data"]) for p in paginas]
+    if ferramentas:
+        urls += [("/ferramentas/", max(f.get("atualizado", f["data"]) for f in ferramentas))]
+        urls += [(f["url"], f.get("atualizado", f["data"])) for f in ferramentas]
     sm = "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
@@ -561,7 +664,7 @@ def build():
     else:
         linha = "# ads.txt do Guia Expresso: a linha do Google entra aqui quando adsense_client for preenchido em config.py\n"
     open(os.path.join(DIST, "ads.txt"), "w", encoding="utf-8").write(linha)
-    print(f"OK: {len(artigos)} artigos, {len(paginas)} páginas, {len(funis)} páginas de funil -> {DIST}")
+    print(f"OK: {len(artigos)} artigos, {len(paginas)} páginas, {len(ferramentas)} ferramentas, {len(funis)} páginas de funil -> {DIST}")
 
 
 if __name__ == "__main__":

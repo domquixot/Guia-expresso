@@ -16,3 +16,9 @@ Cada push na `main` publica sozinho. Posts diários: tarefa agendada às 7:13 (B
 - `src/content/r/<tema>/p1-…, p2-…`: funis para tráfego pago (noindex). `anuncios: nao` = página de entrada limpa.
   Funis prontos: /r/pis/p1-consultar-pis/ · /r/fgts/p1-saldo-esquecido/ · /r/dinheiro-esquecido/p1-consultar-cpf/
 - O nicho Tecnologia já existe em config.py (`"ativo": False`).
+
+## Calculadoras (desde 11/12/2026)
+- Páginas em `src/content/ferramentas/` com `tipo: ferramenta` (saem em /ferramentas/<arquivo>/). O código das calculadoras fica em `src/assets/ferramentas.js`.
+- Menu ("calculadoras"), rodapé, lateral dos artigos e sitemap incluem as ferramentas sozinhos (lista FERRAMENTAS em build.py).
+- Num artigo, `ferramenta: juros` ou `ferramenta: moeda` põe uma chamada para a calculadora no fim do texto.
+- Conversor: a cotação vem de /api/cotacoes, servida por `src/worker.js` (Worker da Cloudflare, só para /api/*), que lê a PTAX do Banco Central e guarda 30 min. Se falhar, o navegador usa a AwesomeAPI como reserva e mostra a fonte.

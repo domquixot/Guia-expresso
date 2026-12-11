@@ -1,0 +1,103 @@
+<!--
+titulo: Calculadora de juros compostos
+titulo_seo: Calculadora de juros compostos: simule com aportes mensais | Guia Expresso
+descricao: Simule quanto seu dinheiro rende com juros compostos e aportes mensais. Veja o total, os juros ganhos e a evolução ano a ano, grátis e sem cadastro.
+data: 2026-12-11
+tipo: ferramenta
+autor: joao
+relacionados: /direitos/13-salario-segunda-parcela/,/beneficios/valores-a-receber/,/fgts/saque-aniversario/
+-->
+<div class="ferramenta">
+<form id="jc-form" novalidate>
+  <div class="campos">
+    <div class="campo"><label for="jc-inicial">Valor inicial (R$)</label><input id="jc-inicial" inputmode="decimal" autocomplete="off" value="1.000"></div>
+    <div class="campo"><label for="jc-aporte">Aporte mensal (R$)</label><input id="jc-aporte" inputmode="decimal" autocomplete="off" value="200"></div>
+    <div class="campo"><label for="jc-taxa">Taxa de juros (%)</label>
+      <div class="duplo"><input id="jc-taxa" inputmode="decimal" autocomplete="off" value="0,8"><select id="jc-taxa-tipo" aria-label="Período da taxa"><option value="mes">ao mês</option><option value="ano">ao ano</option></select></div></div>
+    <div class="campo"><label for="jc-prazo">Prazo</label>
+      <div class="duplo"><input id="jc-prazo" inputmode="numeric" autocomplete="off" value="10"><select id="jc-prazo-tipo" aria-label="Unidade do prazo"><option value="anos">anos</option><option value="meses">meses</option></select></div></div>
+  </div>
+  <button class="btn-calc" type="submit">Calcular</button>
+</form>
+<div class="resultado" id="jc-res" hidden aria-live="polite">
+  <div class="res-rotulo">Valor final</div>
+  <div class="res-grande" id="jc-total">–</div>
+  <div class="res-linhas">
+    <div>Total investido<strong id="jc-investido">–</strong></div>
+    <div>Juros ganhos<strong id="jc-juros">–</strong></div>
+  </div>
+  <div class="barra" aria-hidden="true"><span id="jc-barra-inv"></span></div>
+  <div class="legenda"><span><i style="background:#b9b9b9"></i>Dinheiro que você colocou</span><span><i style="background:var(--vinho)"></i>Juros</span></div>
+  <p class="res-extra" id="jc-taxa-eq"></p>
+  <details><summary>Ver a evolução</summary><div class="tabela-ferr"><table id="jc-tabela"></table></div></details>
+</div>
+</div>
+<!--fim-ferramenta-->
+
+<h2>Como usar a calculadora</h2>
+<ol>
+<li><strong>Valor inicial:</strong> quanto você já tem para investir hoje. Pode ser zero.</li>
+<li><strong>Aporte mensal:</strong> quanto pretende guardar todo mês. A conta considera o depósito no fim de cada mês.</li>
+<li><strong>Taxa de juros:</strong> o rendimento esperado, ao mês ou ao ano. Se a aplicação informa a taxa anual, escolha "ao ano" e a calculadora converte para a taxa mensal equivalente.</li>
+<li><strong>Prazo:</strong> por quanto tempo o dinheiro fica aplicado, em anos ou meses.</li>
+</ol>
+<p>O resultado aparece na hora: o valor final, quanto saiu do seu bolso e quanto veio dos juros. Em "Ver a evolução", a tabela mostra o saldo mês a mês (prazos de até 3 anos) ou ano a ano.</p>
+
+<h2>O que são juros compostos</h2>
+<p>Nos juros compostos, o rendimento de cada mês entra no saldo e passa a render também no mês seguinte. É o famoso "juros sobre juros". Funciona como uma bola de neve descendo o morro: no começo ela cresce devagar, mas quanto maior fica, mais neve junta a cada volta.</p>
+<p>Nos juros simples, ao contrário, o rendimento é calculado sempre sobre o valor inicial. A diferença parece pequena no curto prazo e fica enorme com o tempo:</p>
+<div class="tabela"><table>
+<tr><th>R$ 10.000 a 1% ao mês</th><th>Juros simples</th><th>Juros compostos</th></tr>
+<tr><td>Depois de 1 ano</td><td>R$ 11.200,00</td><td>R$ 11.268,25</td></tr>
+<tr><td>Depois de 10 anos</td><td>R$ 22.000,00</td><td><strong>R$ 33.003,87</strong></td></tr>
+</table></div>
+
+[[AD]]
+
+<h2>A fórmula dos juros compostos</h2>
+<p>Para um valor aplicado de uma vez, sem aportes:</p>
+<p><strong>M = C × (1 + i)<sup>n</sup></strong></p>
+<ul>
+<li><strong>M</strong> é o montante, o valor final;</li>
+<li><strong>C</strong> é o capital, o valor inicial;</li>
+<li><strong>i</strong> é a taxa por período, em decimal (1% = 0,01);</li>
+<li><strong>n</strong> é o número de períodos.</li>
+</ul>
+<p>Com aportes mensais, soma-se a parte dos depósitos: <strong>A × [(1 + i)<sup>n</sup> − 1] ÷ i</strong>, em que A é o valor depositado por mês. A calculadora acima faz as duas contas juntas.</p>
+<p>Para transformar uma taxa anual em mensal, não basta dividir por 12. O certo é usar <strong>(1 + taxa anual)<sup>1/12</sup> − 1</strong>. Por exemplo, 12% ao ano equivalem a cerca de 0,95% ao mês, e não a 1%. Já 1% ao mês dá 12,68% ao ano.</p>
+
+<h2>Exemplo: o efeito do tempo</h2>
+<p>Quem guarda <strong>R$ 500 por mês</strong> a 0,8% ao mês chega a:</p>
+<div class="tabela"><table>
+<tr><th>Prazo</th><th>Você depositou</th><th>Saldo final</th></tr>
+<tr><td>10 anos</td><td>R$ 60.000</td><td>R$ 100.108,73</td></tr>
+<tr><td>20 anos</td><td>R$ 120.000</td><td><strong>R$ 360.565,61</strong></td></tr>
+</table></div>
+<p>Dobrar o tempo mais que triplica o saldo. É por isso que começar cedo, mesmo com pouco, pesa mais do que começar tarde com muito.</p>
+<p class="fonte">Simulações sem Imposto de Renda, taxas ou inflação. Taxa constante durante todo o prazo.</p>
+
+<h2>Regra dos 72: quanto tempo para dobrar</h2>
+<p>Um atalho para fazer de cabeça: divida 72 pela taxa anual. O resultado é, aproximadamente, quantos anos o dinheiro leva para dobrar. A 8% ao ano, 72 ÷ 8 = 9 anos. A 12% ao ano, cerca de 6 anos.</p>
+
+<h2>Os juros compostos também trabalham contra você</h2>
+<p>A mesma conta vale para dívidas. No rotativo do cartão e no cheque especial, os juros do mês entram na dívida e passam a cobrar juros também. Por isso uma dívida pequena cresce rápido quando fica parada. Na hora de decidir entre investir ou quitar uma dívida, compare as taxas: quase sempre a dívida cobra bem mais do que qualquer aplicação rende.</p>
+<p>O mesmo raciocínio serve para antecipações, como a do <a href="/fgts/saque-aniversario/">saque-aniversário do FGTS</a>: você recebe hoje, mas paga juros sobre as parcelas futuras.</p>
+
+<h2>O que a simulação não considera</h2>
+<ul>
+<li><strong>Imposto de Renda:</strong> boa parte das aplicações de renda fixa paga IR sobre o rendimento no resgate. LCI, LCA e a poupança são isentas para pessoa física.</li>
+<li><strong>Taxas:</strong> taxa de administração de fundos e custódia reduzem o ganho.</li>
+<li><strong>Inflação:</strong> o valor final está em reais de hoje só no papel. Para saber o ganho real, desconte a inflação do período.</li>
+<li><strong>Taxa variável:</strong> aplicações atreladas ao CDI ou à Selic mudam de rendimento quando os juros do país mudam.</li>
+</ul>
+
+<h2>Perguntas frequentes</h2>
+<h3>Qual a diferença entre juros simples e compostos?</h3>
+<p>Nos simples, o rendimento é sempre calculado sobre o valor inicial. Nos compostos, é calculado sobre o saldo, que inclui os juros já ganhos. Investimentos e dívidas no Brasil usam juros compostos.</p>
+<h3>A poupança rende juros compostos?</h3>
+<p>Sim. O rendimento é creditado todo mês na data de aniversário da conta e passa a render junto com o depósito. A regra atual paga 0,5% ao mês mais a TR quando a Selic está acima de 8,5% ao ano, e 70% da Selic mais a TR quando está igual ou abaixo disso.</p>
+<h3>Que taxa devo usar na simulação?</h3>
+<p>Use a taxa que a aplicação informa. Se ela rende um percentual do CDI, multiplique o CDI atual por esse percentual para ter a taxa anual aproximada, e escolha "ao ano".</p>
+<h3>Os aportes entram no começo ou no fim do mês?</h3>
+<p>Nesta calculadora, no fim de cada mês, que é o jeito mais comum de simular. Se você deposita no começo do mês, o resultado real fica um pouco maior.</p>
+<p>Recebeu um dinheiro extra, como o <a href="/direitos/13-salario-segunda-parcela/">13º salário</a> ou <a href="/beneficios/valores-a-receber/">valores esquecidos em bancos</a>? Simule acima quanto ele pode render. Para viagens e compras fora do país, use o <a href="/ferramentas/conversor-de-moedas/">conversor de moedas</a>.</p>

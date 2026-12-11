@@ -1,8 +1,12 @@
 {
   "name": "delicate-queen-3479",
   "compatibility_date": "2026-12-01",
+  // Worker mínimo: só atende /api/* (cotações do Banco Central). O resto vem direto de ./dist.
+  "main": "src/worker.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
 }
