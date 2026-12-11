@@ -513,7 +513,7 @@ def build():
             {"@type": "ListItem", "position": 3, "name": f["titulo"]}]}
         extra = (f'<script type="application/ld+json">{json.dumps(app, ensure_ascii=False)}</script>'
                  f'<script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>'
-                 '<script src="/assets/ferramentas.js?v=1" defer></script>')
+                 '<script src="/assets/ferramentas.js?v=2" defer></script>')
         rel_urls = [u.strip() for u in f.get("relacionados", "").split(",") if u.strip()]
         relacionados = [por_url[u] for u in rel_urls if u in por_url][:3]
         corpo, _ = preparar_corpo(f, None)

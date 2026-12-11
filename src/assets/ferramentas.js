@@ -96,6 +96,7 @@
     var erro = function () {
       $('cv-status').textContent = 'Não foi possível carregar a cotação agora. Tente de novo em alguns minutos.';
       $('cv-status').hidden = false;
+      $('cv-resultado').textContent = 'Cotação indisponível';
     };
     var reserva = function () { // cotação comercial (AwesomeAPI), só se o Banco Central não responder
       var lista = Object.keys(NOMES).filter(function (m) { return m !== 'BRL'; });
@@ -117,7 +118,8 @@
           if (m === 'USD' || !ult) ult = x;
         });
         if (!Object.keys(t).length) throw 0;
-        pronto(t, 'PTAX do Banco Central', 'boletim ' + String(ult.boletim || '').toLowerCase() + ' de ' + dataBr(ult.dataHora));
+        if (/europeu/i.test(j.fonte || '')) pronto(t, 'taxa de referência do Banco Central Europeu', 'de ' + dataBr(ult.dataHora).replace(/ às.*/, ''));
+        else pronto(t, 'PTAX do Banco Central', 'boletim ' + String(ult.boletim || '').toLowerCase() + ' de ' + dataBr(ult.dataHora));
       })['catch'](reserva);
     cv.addEventListener('input', conv);
     cv.addEventListener('change', conv);

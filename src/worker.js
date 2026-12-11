@@ -5,6 +5,24 @@
 const MOEDAS = ["USD", "EUR", "GBP", "CAD", "AUD", "CHF", "JPY", "DKK", "NOK", "SEK"];
 const OLINDA = "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/";
 const CACHE_SEG = 1800;
+const CABECALHOS = {
+  accept: "application/json, text/plain, */*",
+  "accept-language": "pt-BR,pt;q=0.9",
+  "user-agent": "Mozilla/5.0 (compatible; GuiaExpresso/1.0; +https://guiaexpresso.com.br)",
+};
+
+// Reserva: taxas de referência do Banco Central Europeu (via Frankfurter), se o Banco Central do Brasil não responder.
+async function bce() {
+  const r = await fetch("https://api.frankfurter.app/latest?from=BRL&to=" + MOEDAS.join(","), { headers: CABECALHOS, cf: { cacheTtl: CACHE_SEG } });
+  if (!r.ok) throw new Error("BCE " + r.status);
+  const j = await r.json();
+  const moedas = {};
+  for (const m of MOEDAS) {
+    const x = j.rates && j.rates[m];
+    if (x) moedas[m] = { compra: 1 / x, venda: 1 / x, dataHora: j.date + " 16:00", boletim: "referência diária" };
+  }
+  return { data: j.date, moedas };
+}
 
 function dataBcb(d) {
   // formato MM-DD-AAAA, no fuso de Brasília
@@ -16,8 +34,11 @@ function dataBcb(d) {
 async function ptax(moeda, inicio, fim) {
   const url = `${OLINDA}CotacaoMoedaPeriodo(moeda=@moeda,dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)` +
     `?@moeda='${moeda}'&@dataInicial='${inicio}'&@dataFinalCotacao='${fim}'&$format=json&$top=100`;
-  const r = await fetch(url, { headers: { accept: "application/json" }, cf: { cacheTtl: CACHE_SEG } });
-  if (!r.ok) throw new Error("BCB " + r.status + " " + (await r.text()).slice(0, 120));
+  const r = await fetch(url, { headers: CABECALHOS, cf: { cacheTtl: CACHE_SEG } });
+  if (!r.ok) {
+    const t = await r.text();
+    throw new Error("BCB " + r.status + " " + ((t.match(/<title>([^<]*)/i) || [])[1] || t.slice(0, 80)).trim());
+  }
   const j = await r.json();
   // o boletim mais recente do período (abertura, intermediários ou fechamento)
   const v = (j.value || []).reduce((a, b) => (!a || b.dataHoraCotacao > a.dataHoraCotacao ? b : a), null);
@@ -38,8 +59,16 @@ async function cotacoes(request, ctx) {
   const moedas = {};
   const erros = {};
   res.forEach((r, i) => { if (r.status === "fulfilled") moedas[MOEDAS[i]] = r.value; else erros[MOEDAS[i]] = String(r.reason && r.reason.message || r.reason); });
+  let fonte = "Banco Central do Brasil (PTAX)";
+  if (!Object.keys(moedas).length) {
+    try {
+      const b = await bce();
+      Object.assign(moedas, b.moedas);
+      fonte = "Banco Central Europeu (referência diária)";
+    } catch (e) { erros.BCE = String(e.message || e); }
+  }
   const ok = Object.keys(moedas).length > 0;
-  const corpo = JSON.stringify({ fonte: "Banco Central do Brasil (PTAX)", gerado: hoje.toISOString(), moedas, ...(ok ? {} : { erros }) });
+  const corpo = JSON.stringify({ fonte, gerado: hoje.toISOString(), moedas, erros });
   const resp = new Response(corpo, {
     status: ok ? 200 : 502,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": ok ? `public, max-age=${CACHE_SEG}` : "no-store" },
