@@ -11,7 +11,7 @@ Cada push na `main` publica sozinho. Posts diários: tarefa agendada às 7:13 (B
 
 ## Estrutura
 - `src/config.py`: nome, domínio, AdSense, ordem das "Mais lidas" (destaques), cores e ícones das categorias.
-- `src/content/<categoria>/<slug>.html`: artigos. Metadados: titulo, descricao, cta (botão de ação), capa (frase da imagem).
+- `src/content/<categoria>/<slug>.html`: artigos. Metadados: titulo, descricao, cta (botão de ação), capa (frase da imagem), autor (joao ou redacao). Assinatura: guias de análise, planejamento e decisão financeira (investimento, crédito, dívidas, orçamento, IR) levam `autor: joao`; notícias, consultas e calendários de benefícios (PIS, FGTS, 13º, INSS, datas de pagamento) levam `autor: redacao`. Sem o campo, Imposto de Renda sai como João e o resto como Redação.
 - Índice "Neste guia", caixa "Leia também", botões, tempo de leitura e capas são gerados sozinhos.
 - `src/content/r/<tema>/p1-…, p2-…`: funis para tráfego pago (noindex). `anuncios: nao` = página de entrada limpa.
   Funis prontos: /r/pis/p1-consultar-pis/ · /r/fgts/p1-saldo-esquecido/ · /r/dinheiro-esquecido/p1-consultar-cpf/

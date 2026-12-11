@@ -11,12 +11,27 @@ SITE = {
     "ano": 2026,
     # Páginas de funil (/r/, tráfego pago). Desligadas até a aprovação do AdSense; mude para True para publicar de novo.
     "funis_ativos": False,
-    # Autor que assina os guias (caixa no fim de cada página e dados estruturados)
-    "autor": {
-        "nome": "João M. Valadares",
-        "bio": "João M. Valadares é consultor corporativo e head de crédito estruturado na Acce Capital, com vasta experiência em Big Four e mercado de capitais.",
-        "url": "/sobre/#autor",
+    # Quem assina cada guia. No artigo, use "autor: joao" ou "autor: redacao".
+    # Sem o campo, vale autor_por_categoria. Critério: análise, planejamento e decisão financeira
+    # (investimento, crédito, dívidas, orçamento, IR) = joao; notícias, consultas e calendários de benefícios = redacao.
+    "autores": {
+        "joao": {
+            "nome": "João M. Valadares",
+            "bio": "João M. Valadares é consultor corporativo e head de crédito estruturado na Acce Capital, com vasta experiência em Big Four e mercado de capitais.",
+            "url": "/sobre/#autor",
+            "foto": "/assets/autor-joao-m-valadares-v2.jpg",
+            "tipo": "Person",
+        },
+        "redacao": {
+            "nome": "Redação Guia Expresso",
+            "bio": "A Redação do Guia Expresso acompanha calendários, regras e consultas de benefícios e direitos do trabalhador.",
+            "url": "/sobre/",
+            "foto": None,
+            "tipo": "Organization",
+        },
     },
+    "autor_padrao": "redacao",
+    "autor_por_categoria": {"imposto-de-renda": "joao"},
     # Ordem das "Mais lidas" / consultas rápidas (temas que mais vendem anúncio primeiro)
     "destaques": [
         "/beneficios/abono-pis/",

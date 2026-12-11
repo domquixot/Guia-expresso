@@ -11,6 +11,7 @@ cta: Texto do botão|/link/        (opcional: botão de ação no topo, no fim e
 capa: Texto curto da capa         (opcional: frase grande da imagem do card)
 tipo: artigo | pagina | funil     (padrão: artigo)
 anuncios: nao                     (funil: página de entrada limpa, sem anúncio)
+autor: joao | redacao             (opcional: quem assina; sem o campo, vale a regra por categoria em config.py)
 -->
 Marcadores: [[AD]] = anúncio · [[CTA Texto|/link/]] = botão grande · [[LEIA]] = caixa "Leia também"
 """
@@ -58,7 +59,7 @@ LOGO_ICONE = """<svg class="logo-ico" viewBox="0 0 40 40" aria-hidden="true"><ci
 def logo(cls=""):
     return (f'<a class="logo {cls}" href="/" aria-label="{E(SITE["nome"])}">'
             '<span class="logo-txt"><span class="logo-nome">E<span class="logo-o">x</span>PRESSO</span>'
-            '<span class="logo-sub">GUIA DE FINANÇAS &amp; DIREITOS</span></span></a>')
+            '<span class="logo-sub">TUDO QUE VOCÊ PRECISA SABER HOJE</span></span></a>')
 
 
 def ad_slot(pos="meio"):
@@ -86,13 +87,25 @@ def capa_svg(a):
             '<rect x="150" y="262" width="100" height="10" fill="#fff" opacity=".55"/></svg>')
 
 
-def autor_box():
-    au = SITE["autor"]
-    foto = (f'<img class="autor-foto" src="/assets/autor-joao-m-valadares-v2.jpg" width="64" height="64" '
-            f'alt="Foto de {E(au["nome"])}" loading="lazy">')
-    return (f'<div class="autor-box">{foto}<div><strong>Redação: {E(au["nome"])}</strong>'
+def autor_de(a=None):
+    """Autor do artigo: campo "autor:" no topo do arquivo, senão a regra por categoria, senão o padrão."""
+    chave = (a or {}).get("autor") or SITE["autor_por_categoria"].get((a or {}).get("cat", ""), SITE["autor_padrao"])
+    return SITE["autores"].get(chave.strip().lower(), SITE["autores"][SITE["autor_padrao"]])
+
+
+def autor_foto(au, tam=64):
+    if au.get("foto"):
+        return (f'<img class="autor-foto" src="{au["foto"]}" width="{tam}" height="{tam}" '
+                f'alt="Foto de {E(au["nome"])}" loading="lazy">')
+    return LOGO_ICONE
+
+
+def autor_box(a=None):
+    au = autor_de(a)
+    titulo = au["nome"] if au["tipo"] == "Organization" else "Redação: " + au["nome"]
+    return (f'<div class="autor-box">{autor_foto(au)}<div><strong>{E(titulo)}</strong>'
             f'<p>{E(au["bio"])} Os guias são escritos a partir das fontes oficiais (gov.br, Caixa, Banco Central, INSS e Receita Federal) '
-            f'e revisados sempre que as regras mudam. <a href="{au["url"]}">Como trabalhamos</a>.</p></div></div>')
+            f'e revisados sempre que as regras mudam. <a href="{au["url"] if au["tipo"] == "Person" else "/sobre/"}">Como trabalhamos</a>.</p></div></div>')
 
 
 def capa_png(a):
@@ -177,7 +190,7 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True, imagem=None)
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 {ads_js}{ga}{extra}
 </head>
 """
@@ -371,8 +384,8 @@ def build():
               "description": a["descricao"], "datePublished": a["data"], "dateModified": atual,
               "inLanguage": "pt-BR", "mainEntityOfPage": BASE + a["url"],
               "image": BASE + (a["capa_png"] or f"/assets/capas/{a['slug']}.svg"),
-              "author": {"@type": "Person", "name": SITE["autor"]["nome"], "url": BASE + SITE["autor"]["url"],
-                         "description": SITE["autor"]["bio"]},
+              "author": {"@type": autor_de(a)["tipo"], "name": autor_de(a)["nome"], "url": BASE + autor_de(a)["url"],
+                         "description": autor_de(a)["bio"]},
               "publisher": {"@type": "Organization", "name": SITE["nome"]}}
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Início", "item": BASE + "/"},
@@ -400,8 +413,8 @@ def build():
     <h1>{E(a['titulo'])}</h1>
     <p class="linha-fina">{E(a['descricao'])}</p>
     <div class="meta">
-      <span class="autor-mini">{LOGO_ICONE}</span>
-      <span>Por <a href="{SITE['autor']['url']}">{E(SITE['autor']['nome'])}</a><br><small>Publicado em {data_br(a['data'])}{(" · atualizado em " + data_br(atual)) if atual != a['data'] else ""} · {minutos} min de leitura</small></span>
+      <span class="autor-mini">{autor_foto(autor_de(a), 34)}</span>
+      <span>Por <a href="{autor_de(a)['url']}">{E(autor_de(a)['nome'])}</a><br><small>Publicado em {data_br(a['data'])}{(" · atualizado em " + data_br(atual)) if atual != a['data'] else ""} · {minutos} min de leitura</small></span>
     </div>
     {ad_slot('topo')}
     <div class="texto">
@@ -409,7 +422,7 @@ def build():
     </div>
     {fim}
     {compartilhar(a['url'], a['titulo'])}
-    {autor_box()}
+    {autor_box(a)}
     <p class="nota">Conteúdo informativo, não substitui a orientação dos órgãos oficiais. Viu algo desatualizado? <a href="/contato/">Avise a gente</a>.</p>
     {ad_slot('fim')}
     <section class="relacionados"><h2 class="titulo-secao">Leia também</h2><div class="grade">{''.join(card(x) for x in relacionados)}</div></section>
@@ -440,7 +453,7 @@ def build():
     <div class="texto">
 {corpo}
     </div>
-    {autor_box()}
+    {autor_box(f)}
   </article>
 </main>
 """ + rodape()
