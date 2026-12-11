@@ -270,4 +270,5 @@ th{border-bottom-color:var(--vinho)}
 .chamada-ico{flex:none;width:42px;height:42px;border-radius:50%;background:var(--vinho);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem}
 .lista-chamadas .chamada-ferr{margin:14px 0}
 .meta-ferr{margin-top:18px}
-@media(max-width:480px){.campos{grid-template-columns:1fr}.res-linhas{grid-template-columns:1fr}.cv-linha-moedas{grid-template-columns:1fr}.inverter{justify-self:center}}
+@media(max-width:600px){.campos{grid-template-columns:1fr}}
+@media(max-width:420px){.res-linhas{grid-template-columns:1fr}.cv-linha-moedas{grid-template-columns:1fr}.inverter{justify-self:center}}

@@ -192,7 +192,7 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True, imagem=None)
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 {ads_js}{ga}{extra}
 </head>
 """
