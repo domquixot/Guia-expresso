@@ -13,8 +13,8 @@ SITE = {
     "funis_ativos": False,
     # Autor que assina os guias (caixa no fim de cada página e dados estruturados)
     "autor": {
-        "nome": "João Valadares",
-        "bio": "João Valadares é consultor corporativo e head de crédito estruturado na Acce Capital, com vasta experiência em Big Four e mercado de capitais.",
+        "nome": "João M. Valadares",
+        "bio": "João M. Valadares é consultor corporativo e head de crédito estruturado na Acce Capital, com vasta experiência em Big Four e mercado de capitais.",
         "url": "/sobre/#autor",
     },
     # Ordem das "Mais lidas" / consultas rápidas (temas que mais vendem anúncio primeiro)
