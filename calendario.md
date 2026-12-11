@@ -1,33 +1,34 @@
 # Calendário de posts diários (1 por dia)
 Marque [x] quando publicar. A rotina pega o primeiro [ ] que ainda faz sentido na data (assuntos com prazo têm prioridade).
+Ordem por data de procura (11/12/2026): temas com prazo perto primeiro; Restituição e Malha fina ficam para perto de maio, quando a procura cresce.
 
 - [x] 2026-12-10 · direitos/13-salario-segunda-parcela · 2ª parcela do 13º: prazo 18/12, descontos
 - [ ] beneficios/bolsa-familia-calendario-dezembro · Calendário do Bolsa Família de dezembro (NIS final)
+- [ ] direitos/salario-minimo-2027 · Salário mínimo 2027: valor e quando vale
+- [ ] beneficios/pis-pasep-calendario-2027 · Calendário do PIS/Pasep 2027
 - [ ] direitos/ferias-como-calcular · Férias: como calcular, 1/3, venda de 10 dias
+- [ ] imposto-de-renda/quem-deve-declarar-2027 · Quem deve declarar o IR 2027
+- [ ] imposto-de-renda/deducoes-saude-educacao · Deduções do IR: saúde, educação, dependentes
 - [ ] direitos/rescisao-sem-justa-causa · Rescisão sem justa causa: o que recebo
-- [ ] beneficios/cadunico-como-se-inscrever · CadÚnico: como se inscrever e atualizar
-- [ ] beneficios/bpc-loas-quem-tem-direito · BPC/LOAS: quem tem direito e como pedir
-- [ ] imposto-de-renda/restituicao-como-consultar · Restituição do IR: como consultar o lote
 - [ ] fgts/saque-rescisao · Saque-rescisão do FGTS: prazo e como pedir
 - [ ] seguro-desemprego/como-dar-entrada · Seguro-desemprego: como dar entrada pelo app
-- [ ] beneficios/pe-de-meia · Pé-de-Meia: quem recebe e calendário
-- [ ] direitos/aviso-previo · Aviso prévio trabalhado e indenizado
-- [ ] beneficios/aposentados-13-inss · 13º de aposentados do INSS
-- [ ] imposto-de-renda/malha-fina · Malha fina: como saber e sair
-- [ ] fgts/fgts-para-comprar-casa · Usar o FGTS para comprar a casa própria
 - [ ] seguro-desemprego/quantas-parcelas-valor · Seguro-desemprego: quantas parcelas e valor
+- [ ] direitos/aviso-previo · Aviso prévio trabalhado e indenizado
+- [ ] beneficios/pe-de-meia · Pé-de-Meia: quem recebe e calendário
+- [ ] beneficios/cadunico-como-se-inscrever · CadÚnico: como se inscrever e atualizar
+- [ ] beneficios/bpc-loas-quem-tem-direito · BPC/LOAS: quem tem direito e como pedir
+- [ ] beneficios/aposentados-13-inss · 13º de aposentados do INSS
+- [ ] fgts/fgts-para-comprar-casa · Usar o FGTS para comprar a casa própria
 - [ ] beneficios/tarifa-social-energia · Tarifa Social de energia: desconto na conta de luz
 - [ ] direitos/hora-extra-calculo · Hora extra: como calcular
 - [ ] beneficios/gas-do-povo · Auxílio Gás / Gás do Povo: quem recebe
-- [ ] imposto-de-renda/quem-deve-declarar-2027 · Quem deve declarar o IR 2027
 - [ ] fgts/fgts-futuro-consignado · Consignado com FGTS (CLT): como funciona
 - [ ] direitos/licenca-maternidade-paternidade · Licença-maternidade e paternidade: prazos
 - [ ] beneficios/minha-casa-minha-vida-faixas · Minha Casa Minha Vida: faixas de renda
-- [ ] direitos/salario-minimo-2027 · Salário mínimo 2027: valor e quando vale
-- [ ] beneficios/pis-pasep-calendario-2027 · Calendário do PIS/Pasep 2027
-- [ ] imposto-de-renda/deducoes-saude-educacao · Deduções do IR: saúde, educação, dependentes
 - [ ] seguro-desemprego/empregada-domestica · Seguro-desemprego da empregada doméstica
 - [ ] direitos/carteira-digital-consultar · Carteira de Trabalho Digital: o que consultar
 - [ ] beneficios/auxilio-doenca · Auxílio-doença (incapacidade temporária): como pedir
 - [ ] fgts/fgts-nao-depositado · FGTS não depositado: como descobrir e cobrar
 - [ ] direitos/adicional-noturno-insalubridade · Adicional noturno e de insalubridade
+- [ ] imposto-de-renda/restituicao-como-consultar · Restituição do IR: como consultar o lote
+- [ ] imposto-de-renda/malha-fina · Malha fina: como saber e sair

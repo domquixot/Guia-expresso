@@ -8,6 +8,14 @@ SITE = {
     "ga_id": "",
     "cf_beacon": "3c7d85aa43bf48d4b8bc5bd3f907800f",   # Cloudflare Web Analytics                               # opcional: Google Analytics, ex.: "G-XXXXXXX"
     "ano": 2026,
+    # Páginas de funil (/r/, tráfego pago). Desligadas até a aprovação do AdSense; mude para True para publicar de novo.
+    "funis_ativos": False,
+    # Autor que assina os guias (caixa no fim de cada página e dados estruturados)
+    "autor": {
+        "nome": "João Valadares",
+        "bio": "João Valadares é consultor corporativo e head de crédito estruturado na Acce Capital, com vasta experiência em Big Four e mercado de capitais.",
+        "url": "/sobre/#autor",
+    },
     # Ordem das "Mais lidas" / consultas rápidas (temas que mais vendem anúncio primeiro)
     "destaques": [
         "/beneficios/abono-pis/",

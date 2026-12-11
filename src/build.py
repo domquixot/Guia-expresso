@@ -86,7 +86,60 @@ def capa_svg(a):
             '<rect x="150" y="262" width="100" height="10" fill="#fff" opacity=".55"/></svg>')
 
 
-def head(titulo, descricao, url, extra="", noindex=False, ads=True):
+def autor_box():
+    au = SITE["autor"]
+    return (f'<div class="autor-box">{LOGO_ICONE}<div><strong>Redação: {E(au["nome"])}</strong>'
+            f'<p>{E(au["bio"])} Os guias são escritos a partir das fontes oficiais (gov.br, Caixa, Banco Central, INSS e Receita Federal) '
+            f'e revisados sempre que as regras mudam. <a href="{au["url"]}">Como trabalhamos</a>.</p></div></div>')
+
+
+def capa_png(a):
+    """Capa 1200x675 (16:9) do artigo, para Google Discover e redes. Gera uma vez e guarda em src/assets/capas/.
+    Sem Pillow instalado, o artigo usa a imagem padrão do site."""
+    rel = f"/assets/capas/{a['slug']}.png"
+    fonte_png = os.path.join(AQUI, "assets", "capas", a["slug"] + ".png")
+    if not os.path.exists(fonte_png):
+        try:
+            from PIL import Image, ImageDraw, ImageFont
+        except ImportError:
+            return None
+        c = CATS[a["cat"]]
+        W, H = 1200, 675
+        hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+        c1, c2 = hexrgb(c["cores"][0]), hexrgb(c["cores"][1])
+        img = Image.new("RGB", (W, H), c1)
+        d = ImageDraw.Draw(img)
+        for y in range(H):
+            t = y / H
+            d.line([(0, y), (W, y)], fill=tuple(round(c1[i] * (1 - t) + c2[i] * t) for i in range(3)))
+        fontes = os.path.join(AQUI, "assets", "fonts")
+        f_tag = ImageFont.truetype(os.path.join(fontes, "montserrat-latin-800-normal.woff2"), 34)
+        f_tit = ImageFont.truetype(os.path.join(fontes, "montserrat-latin-800-normal.woff2"), 74)
+        f_site = ImageFont.truetype(os.path.join(fontes, "roboto-latin-700-normal.woff2"), 30)
+        d.text((80, 80), c["nome"].upper(), font=f_tag, fill=(255, 255, 255, 200))
+        d.rectangle([80, 132, 180, 140], fill=(255, 255, 255))
+        frase = a.get("capa") or a["titulo"]
+        linhas, atual = [], ""
+        for p in frase.split():
+            teste = (atual + " " + p).strip()
+            if d.textlength(teste, font=f_tit) > W - 160 and atual:
+                linhas.append(atual)
+                atual = p
+            else:
+                atual = teste
+        linhas.append(atual)
+        y = 190
+        for ln in linhas[:4]:
+            d.text((80, y), ln, font=f_tit, fill=(255, 255, 255))
+            y += 92
+        d.text((80, H - 90), SITE["nome"] + "  ·  " + SITE["dominio"], font=f_site, fill=(255, 255, 255))
+        os.makedirs(os.path.dirname(fonte_png), exist_ok=True)
+        img.save(fonte_png, optimize=True)
+        shutil.copy(fonte_png, os.path.join(DIST, "assets", "capas", a["slug"] + ".png"))
+    return rel
+
+
+def head(titulo, descricao, url, extra="", noindex=False, ads=True, imagem=None):
     ads_js = ""
     if SITE["adsense_client"] and ads:
         ads_js = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='
@@ -116,9 +169,9 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True):
 <meta property="og:url" content="{BASE}{url}">
 <meta property="og:site_name" content="{E(SITE['nome'])}">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image" content="{BASE}{imagem or '/assets/og.png'}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="{675 if imagem else 630}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -306,6 +359,7 @@ def build():
 
     for a in artigos:
         open(os.path.join(DIST, "assets", "capas", a["slug"] + ".svg"), "w", encoding="utf-8").write(capa_svg(a))
+        a["capa_png"] = capa_png(a)
 
     # ---------- artigos ----------
     for a in artigos:
@@ -314,8 +368,9 @@ def build():
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["titulo"],
               "description": a["descricao"], "datePublished": a["data"], "dateModified": atual,
               "inLanguage": "pt-BR", "mainEntityOfPage": BASE + a["url"],
-              "image": f"{BASE}/assets/capas/{a['slug']}.svg",
-              "author": {"@type": "Organization", "name": SITE["nome"], "url": BASE + "/sobre/"},
+              "image": BASE + (a["capa_png"] or f"/assets/capas/{a['slug']}.svg"),
+              "author": {"@type": "Person", "name": SITE["autor"]["nome"], "url": BASE + SITE["autor"]["url"],
+                         "description": SITE["autor"]["bio"]},
               "publisher": {"@type": "Organization", "name": SITE["nome"]}}
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Início", "item": BASE + "/"},
@@ -335,7 +390,7 @@ def build():
             fim = botao(t, l)
             ext = ' target="_blank" rel="noopener nofollow"' if l.startswith("http") else ""
             sticky = f'<div class="barra-cta"><a href="{l}"{ext}>{E(t)} &rarr;</a></div>'
-        pagina = head(a["titulo"], a["descricao"], a["url"], extra) + cabecalho() + f"""
+        pagina = head(a["titulo"], a["descricao"], a["url"], extra, imagem=a["capa_png"]) + cabecalho() + f"""
 <main class="wrap layout">
   <article class="post">
     <nav class="migalhas"><a href="/">Início</a> › <a href="/{cat['slug']}/">{cat['nome']}</a></nav>
@@ -344,7 +399,7 @@ def build():
     <p class="linha-fina">{E(a['descricao'])}</p>
     <div class="meta">
       <span class="autor-mini">{LOGO_ICONE}</span>
-      <span>Por <a href="/sobre/">Redação {E(SITE['nome'])}</a><br><small>Publicado em {data_br(a['data'])}{(" · atualizado em " + data_br(atual)) if atual != a['data'] else ""} · {minutos} min de leitura</small></span>
+      <span>Por <a href="{SITE['autor']['url']}">{E(SITE['autor']['nome'])}</a><br><small>Publicado em {data_br(a['data'])}{(" · atualizado em " + data_br(atual)) if atual != a['data'] else ""} · {minutos} min de leitura</small></span>
     </div>
     {ad_slot('topo')}
     <div class="texto">
@@ -352,7 +407,7 @@ def build():
     </div>
     {fim}
     {compartilhar(a['url'], a['titulo'])}
-    <div class="autor-box">{LOGO_ICONE}<div><strong>Redação {E(SITE['nome'])}</strong><p>Guias escritos a partir das fontes oficiais (gov.br, Caixa, Banco Central, INSS e Receita Federal) e revisados sempre que as regras mudam. <a href="/sobre/">Como trabalhamos</a>.</p></div></div>
+    {autor_box()}
     <p class="nota">Conteúdo informativo, não substitui a orientação dos órgãos oficiais. Viu algo desatualizado? <a href="/contato/">Avise a gente</a>.</p>
     {ad_slot('fim')}
     <section class="relacionados"><h2 class="titulo-secao">Leia também</h2><div class="grade">{''.join(card(x) for x in relacionados)}</div></section>
@@ -367,6 +422,8 @@ def build():
         escrever(a["url"], pagina)
 
     # ---------- funis (tráfego pago) ----------
+    if not SITE.get("funis_ativos", True):
+        funis = []
     for f in funis:
         com_ads = f.get("anuncios", "sim") != "nao"
         corpo = f["corpo"].replace("[[AD]]", ad_slot() if com_ads else "")
@@ -381,6 +438,7 @@ def build():
     <div class="texto">
 {corpo}
     </div>
+    {autor_box()}
   </article>
 </main>
 """ + rodape()
