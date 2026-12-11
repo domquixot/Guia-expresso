@@ -31,7 +31,7 @@ SITE = {
         },
     },
     "autor_padrao": "redacao",
-    "autor_por_categoria": {"imposto-de-renda": "joao"},
+    "autor_por_categoria": {"imposto-de-renda": "joao", "mercado": "joao"},
     # Ordem das "Mais lidas" / consultas rápidas (temas que mais vendem anúncio primeiro)
     "destaques": [
         "/beneficios/abono-pis/",
@@ -57,6 +57,8 @@ CATEGORIAS = [
     {"slug": "direitos", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "⚖️", "nome": "Direitos do trabalhador", "nicho": "financas", "ativo": True,
      "descricao": "Rescisão, férias, 13º salário e direitos de quem trabalha com carteira assinada."},
     # 2º nicho (desligado até ter conteúdo)
+    {"slug": "mercado", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "📈", "nome": "Mercado", "nicho": "financas", "ativo": True,
+     "descricao": "Giro semanal do mercado: Ibovespa, dólar, juros, inflação e o que isso muda no seu bolso."},
     {"slug": "tecnologia", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "📱", "nome": "Tecnologia", "nicho": "tecnologia", "ativo": False,
      "descricao": "Reviews e comparativos de projetores, fones, mouses, teclados e notebooks."},
 ]
