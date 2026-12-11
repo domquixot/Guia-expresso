@@ -540,8 +540,12 @@ def build():
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8").write(
         f"User-agent: *\nAllow: /\nDisallow: /r/\n\nSitemap: {BASE}/sitemap.xml\n")
-    pub = SITE["adsense_client"].replace("ca-", "") if SITE["adsense_client"] else "pub-0000000000000000"
-    open(os.path.join(DIST, "ads.txt"), "w", encoding="utf-8").write(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n")
+    if SITE["adsense_client"]:
+        pub = SITE["adsense_client"].replace("ca-", "")
+        linha = f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n"
+    else:
+        linha = "# ads.txt do Guia Expresso: a linha do Google entra aqui quando adsense_client for preenchido em config.py\n"
+    open(os.path.join(DIST, "ads.txt"), "w", encoding="utf-8").write(linha)
     print(f"OK: {len(artigos)} artigos, {len(paginas)} páginas, {len(funis)} páginas de funil -> {DIST}")
 
 

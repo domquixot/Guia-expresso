@@ -1,1 +1,1 @@
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# ads.txt do Guia Expresso: a linha do Google entra aqui quando adsense_client for preenchido em config.py
