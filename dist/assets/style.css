@@ -114,6 +114,10 @@ th{border-bottom:2px solid var(--preto);font-weight:800}
 .sh-wa{color:#128c4a!important}
 .autor-box{display:flex;gap:12px;border-top:1px solid var(--linha);padding:16px 0;margin:10px 0}
 .autor-box .logo-ico{width:44px;height:44px}
+.autor-foto{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:0 0 64px}
+.sobre-autor{display:flex;gap:16px;align-items:center}
+.sobre-autor .autor-foto{width:96px;height:96px;flex-basis:96px}
+.sobre-autor p{margin:0}
 .autor-box p{margin:4px 0 0;font-size:.88rem;color:var(--suave)}
 .nota{font-size:.8rem;color:var(--suave)}
 .titulo-secao{font-size:1.2rem;margin:0 0 4px;padding-bottom:6px;border-bottom:3px solid var(--preto);letter-spacing:-.02em}

@@ -88,7 +88,9 @@ def capa_svg(a):
 
 def autor_box():
     au = SITE["autor"]
-    return (f'<div class="autor-box">{LOGO_ICONE}<div><strong>Redação: {E(au["nome"])}</strong>'
+    foto = (f'<img class="autor-foto" src="/assets/autor-joao-valadares.jpg" width="64" height="64" '
+            f'alt="Foto de {E(au["nome"])}" loading="lazy">')
+    return (f'<div class="autor-box">{foto}<div><strong>Redação: {E(au["nome"])}</strong>'
             f'<p>{E(au["bio"])} Os guias são escritos a partir das fontes oficiais (gov.br, Caixa, Banco Central, INSS e Receita Federal) '
             f'e revisados sempre que as regras mudam. <a href="{au["url"]}">Como trabalhamos</a>.</p></div></div>')
 
