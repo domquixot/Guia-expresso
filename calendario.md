@@ -2,8 +2,11 @@
 Marque [x] quando publicar. A rotina pega o primeiro [ ] que ainda faz sentido na data (assuntos com prazo têm prioridade).
 Ordem por data de procura (11/12/2026): temas com prazo perto primeiro; Restituição e Malha fina ficam para perto de maio, quando a procura cresce.
 
+Giro do mercado (toda sexta, editoria Mercado): publicados
+- [x] 2026-12-11 · mercado/giro-do-mercado-11-12-2026 (publicado à mão às 8h por limite de uso da rotina)
+
 - [x] 2026-12-10 · direitos/13-salario-segunda-parcela · 2ª parcela do 13º: prazo 18/12, descontos
-- [ ] beneficios/bolsa-familia-calendario-dezembro · Calendário do Bolsa Família de dezembro (NIS final)
+- [x] 2026-12-11 · beneficios/bolsa-familia-calendario-dezembro · Calendário do Bolsa Família de dezembro (NIS final)
 - [ ] direitos/salario-minimo-2027 · Salário mínimo 2027: valor e quando vale
 - [ ] beneficios/pis-pasep-calendario-2027 · Calendário do PIS/Pasep 2027
 - [ ] direitos/ferias-como-calcular · Férias: como calcular, 1/3, venda de 10 dias
