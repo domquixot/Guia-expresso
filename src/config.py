@@ -4,7 +4,8 @@ SITE = {
     "dominio": "guiaexpresso.com.br",          # trocar pelo domínio registrado
     "descricao": "Simples e rápido: tudo que você precisa saber hoje sobre dinheiro.",
     "email": "contato@guiaexpresso.com.br",    # criar com Cloudflare Email Routing (grátis)
-    "adsense_client": "",                      # ex.: "ca-pub-1234567890123456" (deixe vazio até aprovar)
+    "adsense_client": "ca-pub-4806786379194922",  # conta do AdSense (liga o script no <head> e o ads.txt)
+    "adsense_slot": "",                        # id do bloco de anúncio criado no AdSense; vazio = espaços ficam reservados
     "ga_id": "",
     "cf_beacon": "3c7d85aa43bf48d4b8bc5bd3f907800f",   # Cloudflare Web Analytics                               # opcional: Google Analytics, ex.: "G-XXXXXXX"
     "ano": 2026,

@@ -62,10 +62,10 @@ def logo(cls=""):
 
 
 def ad_slot(pos="meio"):
-    if SITE["adsense_client"]:
+    if SITE["adsense_client"] and SITE.get("adsense_slot"):
         return (f'<div class="ad ad-{pos}"><span class="ad-label">Publicidade</span>'
                 f'<ins class="adsbygoogle" style="display:block" data-ad-client="{SITE["adsense_client"]}" '
-                'data-ad-format="auto" data-full-width-responsive="true"></ins>'
+                f'data-ad-slot="{SITE["adsense_slot"]}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
                 '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>')
     return f'<div class="ad ad-{pos} ad-vazio" aria-hidden="true"><span class="ad-label">Publicidade</span></div>'
 
