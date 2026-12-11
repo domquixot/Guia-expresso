@@ -88,7 +88,7 @@ def capa_svg(a):
 
 def autor_box():
     au = SITE["autor"]
-    foto = (f'<img class="autor-foto" src="/assets/autor-joao-valadares.jpg" width="64" height="64" '
+    foto = (f'<img class="autor-foto" src="/assets/autor-joao-m-valadares-v2.jpg" width="64" height="64" '
             f'alt="Foto de {E(au["nome"])}" loading="lazy">')
     return (f'<div class="autor-box">{foto}<div><strong>Redação: {E(au["nome"])}</strong>'
             f'<p>{E(au["bio"])} Os guias são escritos a partir das fontes oficiais (gov.br, Caixa, Banco Central, INSS e Receita Federal) '
@@ -177,7 +177,7 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True, imagem=None)
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 {ads_js}{ga}{extra}
 </head>
 """

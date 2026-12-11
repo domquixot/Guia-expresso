@@ -114,9 +114,9 @@ th{border-bottom:2px solid var(--preto);font-weight:800}
 .sh-wa{color:#128c4a!important}
 .autor-box{display:flex;gap:12px;border-top:1px solid var(--linha);padding:16px 0;margin:10px 0}
 .autor-box .logo-ico{width:44px;height:44px}
-.autor-foto{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:0 0 64px}
+.autor-foto{display:block;width:64px;height:64px;min-height:64px;max-height:64px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;object-position:center;flex:0 0 64px;align-self:flex-start}
 .sobre-autor{display:flex;gap:16px;align-items:center}
-.sobre-autor .autor-foto{width:96px;height:96px;flex-basis:96px}
+.sobre-autor .autor-foto{width:96px;height:96px;min-height:96px;max-height:96px;flex-basis:96px;align-self:center}
 .sobre-autor p{margin:0}
 .autor-box p{margin:4px 0 0;font-size:.88rem;color:var(--suave)}
 .nota{font-size:.8rem;color:var(--suave)}
