@@ -55,7 +55,7 @@ def ler(caminho):
     return meta, texto[m.end():].strip()
 
 
-LOGO_ICONE = """<svg class="logo-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#6b2f40"/><path d="M23 6 11 22h8l-3 12 13-17h-8l2-11z" fill="#fff"/></svg>"""
+LOGO_ICONE = """<svg class="logo-ico" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="104" fill="#6b2f40"/><g fill="#fff"><rect x="112" y="124" width="62" height="264"/><rect x="112" y="124" width="196" height="56"/><rect x="112" y="228" width="170" height="54"/><rect x="112" y="332" width="196" height="56"/><rect x="330" y="262" width="80" height="22"/></g><path d="M338 132l64 104M402 132l-64 104" stroke="#fff" stroke-width="27"/></svg>"""
 
 
 def logo(cls=""):
@@ -191,7 +191,10 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True, imagem=None)
 <meta property="og:image:height" content="{675 if imagem else 630}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v=9">
 {ads_js}{ga}{extra}
 </head>
