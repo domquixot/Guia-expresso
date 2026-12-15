@@ -7,6 +7,7 @@ Giro do mercado (toda sexta, editoria Mercado): publicados
 
 - [x] 2026-12-10 · direitos/13-salario-segunda-parcela · 2ª parcela do 13º: prazo 18/12, descontos
 - [x] 2026-12-11 · beneficios/bolsa-familia-calendario-dezembro · Calendário do Bolsa Família de dezembro (NIS final)
+- [x] 2026-12-15 · beneficios/bolsa-familia-calendario-2027 · Previsão do calendário 2027 (em alta no Google Trends)
 - [x] 2026-12-14 · direitos/escala-5x2-16-de-dezembro · Escala 5x2 começa 16/12 (em alta no Google Trends)
 - [x] 2026-12-13 · direitos/justa-causa · Justa causa: motivos, o que perde, fim de ano (em alta no Google Trends)
 - [x] 2026-12-12 · direitos/salario-minimo-2027 · Salário mínimo 2027: valor e quando vale (em alta no Google Trends)
