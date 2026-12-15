@@ -3,6 +3,12 @@ Marque [x] quando publicar. A rotina pega o primeiro [ ] que ainda faz sentido n
 Ordem por data de procura (11/12/2026): temas com prazo perto primeiro; Restituição e Malha fina ficam para perto de maio, quando a procura cresce.
 
 Giro do mercado (toda sexta, editoria Mercado): publicados
+
+## ★ Prioridade: série saque-aniversário (pedido do Valadares, 15/12). Publicar nos próximos dias; cada post linka /fgts/saque-aniversario/ (e o post atual ganha link de volta).
+- [ ] ★ fgts/como-sacar-saque-aniversario · Como sacar o saque-aniversário: passo a passo no app, prazo e conta (autor: redacao)
+- [ ] ★ fgts/saque-aniversario-vale-a-pena · Saque-aniversário vale a pena? Para quem compensa aderir (autor: joao)
+- [ ] ★ fgts/saque-aniversario-demissao · Saque-aniversário e demissão: o que acontece com o FGTS e a multa (autor: redacao)
+
 - [x] 2026-12-11 · mercado/giro-do-mercado-11-12-2026 (publicado à mão às 8h por limite de uso da rotina)
 
 - [x] 2026-12-10 · direitos/13-salario-segunda-parcela · 2ª parcela do 13º: prazo 18/12, descontos
