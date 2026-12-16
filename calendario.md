@@ -5,7 +5,7 @@ Ordem por data de procura (11/12/2026): temas com prazo perto primeiro; Restitui
 Giro do mercado (toda sexta, editoria Mercado): publicados
 
 ## ★ Prioridade: série saque-aniversário (pedido do Valadares, 15/12). Publicar nos próximos dias; cada post linka /fgts/saque-aniversario/ (e o post atual ganha link de volta).
-- [ ] ★ fgts/como-sacar-saque-aniversario · Como sacar o saque-aniversário: passo a passo no app, prazo e conta (autor: redacao)
+- [x] 2026-12-16 ★ fgts/como-sacar-saque-aniversario · Como sacar o saque-aniversário: passo a passo no app, prazo e conta (autor: redacao)
 - [ ] ★ fgts/saque-aniversario-vale-a-pena · Saque-aniversário vale a pena? Para quem compensa aderir (autor: joao)
 - [ ] ★ fgts/saque-aniversario-demissao · Saque-aniversário e demissão: o que acontece com o FGTS e a multa (autor: redacao)
 
