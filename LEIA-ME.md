@@ -22,3 +22,9 @@ Cada push na `main` publica sozinho. Posts diários: tarefa agendada às 7:13 (B
 - Menu ("calculadoras"), rodapé, lateral dos artigos e sitemap incluem as ferramentas sozinhos (lista FERRAMENTAS em build.py).
 - Num artigo, `ferramenta: juros` ou `ferramenta: moeda` põe uma chamada para a calculadora no fim do texto.
 - Conversor: a cotação vem de /api/cotacoes, servida por `src/worker.js` (Worker da Cloudflare, só para /api/*), que tenta a PTAX do Banco Central e guarda 30 min. O Banco Central recusa (403) pedidos vindos de servidores fora do Brasil; nesse caso o Worker usa a referência do Banco Central Europeu (Frankfurter) e o navegador do leitor tenta a PTAX direto. Último recurso: AwesomeAPI. A página sempre mostra a fonte e a data.
+
+## Padrão de texto para ser citado por IAs (GEO), desde 16/12/2026
+- Abrir com `<div class="resposta">` de no máximo 2 linhas (~30 palavras): a resposta direta, com o número/data principal. O detalhe vai num parágrafo logo abaixo.
+- Tabela com datas e valores sempre que o tema tiver (calendário, faixas, valores).
+- Seção `<section class="faq">` no fim, com 3 a 5 perguntas curtas e respostas de 1 a 2 frases.
+- Assinatura: o cargo do autor sai automático do campo `cargo` em config.py.

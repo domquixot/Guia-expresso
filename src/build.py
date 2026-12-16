@@ -104,7 +104,7 @@ def autor_foto(au, tam=64):
 
 def autor_box(a=None):
     au = autor_de(a)
-    titulo = au["nome"] if au["tipo"] == "Organization" else "Redação: " + au["nome"]
+    titulo = au["nome"] if au["tipo"] == "Organization" else "Redação: " + au["nome"] + (", " + au["cargo"] if au.get("cargo") else "")
     return (f'<div class="autor-box">{autor_foto(au)}<div><strong>{E(titulo)}</strong>'
             f'<p>{E(au["bio"])} Os guias são escritos a partir das fontes oficiais (gov.br, Caixa, Banco Central, INSS e Receita Federal) '
             f'e revisados sempre que as regras mudam. <a href="{au["url"] if au["tipo"] == "Person" else "/sobre/"}">Como trabalhamos</a>.</p></div></div>')
@@ -424,7 +424,7 @@ def build():
               "inLanguage": "pt-BR", "mainEntityOfPage": BASE + a["url"],
               "image": BASE + (a["capa_png"] or f"/assets/capas/{a['slug']}.svg"),
               "author": {"@type": autor_de(a)["tipo"], "name": autor_de(a)["nome"], "url": BASE + autor_de(a)["url"],
-                         "description": autor_de(a)["bio"]},
+                         "description": autor_de(a)["bio"], **({"jobTitle": autor_de(a)["cargo"]} if autor_de(a).get("cargo") else {})},
               "publisher": {"@type": "Organization", "name": SITE["nome"]}}
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Início", "item": BASE + "/"},
@@ -453,7 +453,7 @@ def build():
     <p class="linha-fina">{E(a['descricao'])}</p>
     <div class="meta">
       <span class="autor-mini">{autor_foto(autor_de(a), 34)}</span>
-      <span>Por <a href="{autor_de(a)['url']}">{E(autor_de(a)['nome'])}</a><br><small>Publicado em {data_br(a['data'])}{(" · atualizado em " + data_br(atual)) if atual != a['data'] else ""} · {minutos} min de leitura</small></span>
+      <span>Por <a href="{autor_de(a)['url']}">{E(autor_de(a)['nome'])}</a>{(", <em>" + E(autor_de(a)["cargo"]) + "</em>") if autor_de(a).get("cargo") else ""}<br><small>Publicado em {data_br(a['data'])}{(" · atualizado em " + data_br(atual)) if atual != a['data'] else ""} · {minutos} min de leitura</small></span>
     </div>
     {ad_slot('topo')}
     <div class="texto">

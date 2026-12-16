@@ -17,6 +17,7 @@ SITE = {
     "autores": {
         "joao": {
             "nome": "João M. Valadares",
+            "cargo": "Head de crédito estruturado na Acce Capital",
             "bio": "João M. Valadares é consultor corporativo e head de crédito estruturado na Acce Capital, com vasta experiência em Big Four e mercado de capitais.",
             "url": "/sobre/#autor",
             "foto": "/assets/autor-joao-m-valadares-v2.jpg",
