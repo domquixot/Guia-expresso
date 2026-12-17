@@ -179,7 +179,7 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True, imagem=None)
 <meta name="description" content="{E(descricao)}">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#6b2f40">
-<link rel="canonical" href="{BASE}{url}">
+{"" if noindex else f'<link rel="canonical" href="{BASE}{url}">'}
 <meta property="og:type" content="article">
 <meta property="og:title" content="{E(titulo)}">
 <meta property="og:description" content="{E(descricao)}">

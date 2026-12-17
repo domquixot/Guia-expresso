@@ -1,12 +1,13 @@
 {
   "name": "delicate-queen-3479",
   "compatibility_date": "2026-12-01",
-  // Worker mínimo: só atende /api/* (cotações do Banco Central). O resto vem direto de ./dist.
+  // Worker mínimo: atende /api/* (cotações do Banco Central) e redireciona com 301 as cópias de endereço
+  // (www, http, workers.dev, sem barra final, /index.html) para https://guiaexpresso.com.br/.../. Arquivos em /assets/ vão direto de ./dist.
   "main": "src/worker.js",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/*", "!/assets/*"]
   }
 }

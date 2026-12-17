@@ -28,3 +28,7 @@ Cada push na `main` publica sozinho. Posts diários: tarefa agendada às 7:13 (B
 - Tabela com datas e valores sempre que o tema tiver (calendário, faixas, valores).
 - Seção `<section class="faq">` no fim, com 3 a 5 perguntas curtas e respostas de 1 a 2 frases.
 - Assinatura: o cargo do autor sai automático do campo `cargo` em config.py.
+
+## Endereço oficial (desde 17/12/2026)
+- Oficial: https://guiaexpresso.com.br/caminho/ (com barra final). Toda página indexável tem rel=canonical; páginas noindex (404, /r/) não têm.
+- src/worker.js manda www, http, workers.dev, sem barra e /index.html para o oficial com 301.

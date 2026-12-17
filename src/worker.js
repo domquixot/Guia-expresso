@@ -1,5 +1,6 @@
-// Guia Expresso: o site é estático (pasta dist). Este Worker só responde /api/*;
-// todo o resto é servido direto dos arquivos.
+// Guia Expresso: o site é estático (pasta dist). Este Worker responde /api/* e
+// manda as cópias de endereço (www, http, workers.dev, sem barra final, /index.html)
+// para o endereço oficial com 301. O resto é servido direto dos arquivos.
 // /api/cotacoes: cotações PTAX do Banco Central (API Olinda, pública e gratuita), guardadas 30 min.
 
 const MOEDAS = ["USD", "EUR", "GBP", "CAD", "AUD", "CHF", "JPY", "DKK", "NOK", "SEK"];
@@ -77,9 +78,25 @@ async function cotacoes(request, ctx) {
   return resp;
 }
 
+const OFICIAL = "guiaexpresso.com.br";
+
+// Endereço oficial: https://guiaexpresso.com.br/caminho/ (com barra final nas páginas).
+function enderecoOficial(url) {
+  const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  if (local || url.pathname.startsWith("/api/")) return null;
+  let caminho = url.pathname.replace(/\/index\.html$/, "/");
+  const ultimo = caminho.split("/").pop();
+  if (ultimo && !ultimo.includes(".")) caminho += "/";
+  caminho = caminho.replace(/\/{2,}/g, "/");
+  if (url.hostname === OFICIAL && url.protocol === "https:" && caminho === url.pathname) return null;
+  return "https://" + OFICIAL + caminho + url.search;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const destino = enderecoOficial(url);
+    if (destino) return Response.redirect(destino, 301);
     if (url.pathname === "/api/cotacoes") {
       try {
         return await cotacoes(request, ctx);
