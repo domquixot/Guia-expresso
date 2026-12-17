@@ -166,6 +166,11 @@ def head(titulo, descricao, url, extra="", noindex=False, ads=True, imagem=None)
         ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={SITE["ga_id"]}"></script>'
               f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}"
               f"gtag('js',new Date());gtag('config','{SITE['ga_id']}');</script>")
+    if SITE.get("clarity_id"):
+        ga += ("<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};"
+               "t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;"
+               "y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})"
+               f"(window,document,'clarity','script','{SITE['clarity_id']}');</script>")
     if SITE.get("cf_beacon"):
         ga += ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
                f"data-cf-beacon='{{\"token\": \"{SITE['cf_beacon']}\"}}'></script>")

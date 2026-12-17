@@ -7,6 +7,7 @@ SITE = {
     "adsense_client": "ca-pub-4806786379194922",  # conta do AdSense (liga o script no <head> e o ads.txt)
     "adsense_slot": "",                        # id do bloco de anúncio criado no AdSense; vazio = espaços ficam reservados
     "ga_id": "",
+    "clarity_id": "",   # Microsoft Clarity (tempo na página, rolagem, gravações): ID do projeto, ex.: "abcd1234ef". Vazio = desligado.
     "cf_beacon": "3c7d85aa43bf48d4b8bc5bd3f907800f",   # Cloudflare Web Analytics                               # opcional: Google Analytics, ex.: "G-XXXXXXX"
     "ano": 2026,
     # Páginas de funil (/r/, tráfego pago). Desligadas até a aprovação do AdSense; mude para True para publicar de novo.
