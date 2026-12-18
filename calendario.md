@@ -7,7 +7,7 @@ Giro do mercado (toda sexta, editoria Mercado): publicados
 ## ★ Prioridade: série saque-aniversário (pedido do Valadares, 15/12). Publicar nos próximos dias; cada post linka /fgts/saque-aniversario/ (e o post atual ganha link de volta).
 - [x] 2026-12-16 ★ fgts/como-sacar-saque-aniversario · Como sacar o saque-aniversário: passo a passo no app, prazo e conta (autor: redacao)
 - [x] 2026-12-17 ★ fgts/saque-aniversario-vale-a-pena · Saque-aniversário vale a pena? Para quem compensa aderir (autor: joao)
-- [ ] ★ fgts/saque-aniversario-demissao · Saque-aniversário e demissão: o que acontece com o FGTS e a multa (autor: redacao)
+- [x] 2026-12-18 ★ fgts/saque-aniversario-demissao · Saque-aniversário e demissão: o que acontece com o FGTS e a multa (autor: redacao)
 ## ★ Prioridade: abono PIS (pedido do Valadares, 17/12). Depois da série saque-aniversário; cada post linka /beneficios/abono-pis/ (e ele ganha link de volta).
 - [ ] ★ beneficios/abono-pis-calendario-2027 · Calendário do abono PIS 2027: datas por mês de nascimento e valor (autor: redacao; se o oficial não saiu, previsão marcada como previsão)
 - [ ] ★ beneficios/abono-pis-nao-apareceu · Abono PIS não apareceu na Carteira Digital: motivos e como resolver (autor: redacao)
