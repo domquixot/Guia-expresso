@@ -20,6 +20,7 @@ Giro do mercado (toda sexta, editoria Mercado): publicados
 - [x] 2026-12-14 · direitos/escala-5x2-16-de-dezembro · Escala 5x2 começa 16/12 (em alta no Google Trends)
 - [x] 2026-12-13 · direitos/justa-causa · Justa causa: motivos, o que perde, fim de ano (em alta no Google Trends)
 - [x] 2026-12-12 · direitos/salario-minimo-2027 · Salário mínimo 2027: valor e quando vale (em alta no Google Trends)
+- [x] 2026-12-21 fgts/saque-calamidade · Saque calamidade do FGTS (ciclone em alta)
 - [ ] beneficios/pis-pasep-calendario-2027 · Calendário do PIS/Pasep 2027
 - [ ] direitos/ferias-como-calcular · Férias: como calcular, 1/3, venda de 10 dias
 - [ ] imposto-de-renda/quem-deve-declarar-2027 · Quem deve declarar o IR 2027
