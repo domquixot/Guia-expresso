@@ -24,6 +24,7 @@ Giro do mercado (toda sexta, editoria Mercado): publicados
 - [x] (coberto por beneficios/abono-pis-calendario-2027 em 19/12) beneficios/pis-pasep-calendario-2027
 - [x] 2026-12-22 beneficios/bolao-mega-da-virada · Bolão da Mega da Virada ("bolão" em alta)
 - [x] 2026-12-23 direitos/troca-de-presente-de-natal · Troca de presente de Natal ("natal" e "dinheiro" em alta)
+- [x] 2026-12-24 direitos/bancos-natal-ano-novo · Bancos no Natal e Ano-Novo ("caixa econômica", "débito" em alta)
 - [ ] direitos/ferias-como-calcular · Férias: como calcular, 1/3, venda de 10 dias
 - [ ] imposto-de-renda/quem-deve-declarar-2027 · Quem deve declarar o IR 2027
 - [ ] imposto-de-renda/deducoes-saude-educacao · Deduções do IR: saúde, educação, dependentes
