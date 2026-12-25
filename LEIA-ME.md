@@ -35,7 +35,7 @@ Cada push na `main` publica sozinho. Desde 25/12/2026 nenhum texto novo vai dire
 - src/worker.js manda www, http, workers.dev, sem barra e /index.html para o oficial com 301.
 
 ## Regras desde a recusa do AdSense (25/12/2026)
-- Todo guia tem pelo menos um link oficial, e cada número é conferido na lei ou no órgão.
+- Todo guia tem link para o órgão ou a entidade responsável (lei, ministério, Caixa, BC, B3, Febraban), e cada número é conferido na lei ou no órgão.
 - Editoria com menos de 3 posts leva `"menu": False` em config.py: some do menu, da home e do sitemap.
 - Sem `adsense_slot`, nenhuma caixa "Publicidade" aparece.
 - Página juntada a outra: apagar o arquivo e pôr o endereço antigo em MOVIDAS (`src/worker.js`).
