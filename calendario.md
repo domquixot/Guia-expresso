@@ -25,6 +25,7 @@ Giro do mercado (toda sexta, editoria Mercado): publicados
 - [x] 2026-12-22 beneficios/bolao-mega-da-virada · Bolão da Mega da Virada ("bolão" em alta)
 - [x] 2026-12-23 direitos/troca-de-presente-de-natal · Troca de presente de Natal ("natal" e "dinheiro" em alta)
 - [x] 2026-12-24 direitos/bancos-natal-ano-novo · Bancos no Natal e Ano-Novo ("caixa econômica", "débito" em alta)
+- [x] 2026-12-25 credito/fatura-do-cartao-depois-do-natal · Fatura do cartão depois do Natal (nova editoria Crédito e dívidas)
 - [ ] direitos/ferias-como-calcular · Férias: como calcular, 1/3, venda de 10 dias
 - [ ] imposto-de-renda/quem-deve-declarar-2027 · Quem deve declarar o IR 2027
 - [ ] imposto-de-renda/deducoes-saude-educacao · Deduções do IR: saúde, educação, dependentes
