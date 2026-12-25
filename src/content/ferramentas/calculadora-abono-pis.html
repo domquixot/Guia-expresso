@@ -1,0 +1,57 @@
+<!--
+titulo: Calculadora do abono PIS/Pasep 2027
+titulo_seo: Calculadora do abono PIS 2027: veja se tem direito, valor e data | Guia Expresso
+descricao: Responda cinco perguntas e veja se você deve ter direito ao abono PIS/Pasep 2027, quanto recebe pelos meses trabalhados em 2025 e em que dia o dinheiro cai.
+data: 2026-12-25
+tipo: ferramenta
+autor: redacao
+relacionados: /beneficios/abono-pis/,/beneficios/abono-pis-calendario-2027/,/beneficios/abono-pis-nao-apareceu/
+-->
+<div class="ferramenta">
+<form id="ap-form" novalidate>
+  <div class="campos">
+    <div class="campo"><label for="ap-meses">Meses com carteira em 2025</label><select id="ap-meses"><option value="0">Menos de 30 dias no ano</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option></select></div>
+    <div class="campo"><label for="ap-media">Salário médio em 2025 (R$)</label><input id="ap-media" inputmode="decimal" autocomplete="off" value="2.000"></div>
+    <div class="campo"><label for="ap-empregador">Para quem você trabalhou</label><select id="ap-empregador"><option value="empresa">Empresa ou órgão público</option><option value="pf">Pessoa física (doméstico, por exemplo)</option><option value="mei">Só por conta própria ou MEI</option></select></div>
+    <div class="campo"><label for="ap-cinco">Inscrito no PIS/Pasep há 5 anos ou mais</label><select id="ap-cinco"><option value="sim">Sim</option><option value="nao">Não</option></select></div>
+    <div class="campo"><label for="ap-mes">Mês do seu aniversário</label><select id="ap-mes"><option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option><option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option><option value="7">Julho</option><option value="8">Agosto</option><option value="9">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option></select></div>
+  </div>
+  <button class="btn-calc" type="submit">Calcular</button>
+</form>
+<div class="resultado" id="ap-res" hidden aria-live="polite">
+  <div class="res-rotulo" id="ap-rotulo">–</div>
+  <div class="res-grande" id="ap-valor">–</div>
+  <p class="res-extra" id="ap-data"></p>
+  <ul id="ap-motivos"></ul>
+</div>
+</div>
+<!--fim-ferramenta-->
+
+<h2>Como preencher</h2>
+<ul>
+<li><strong>Meses:</strong> conte cada mês em que você trabalhou 15 dias ou mais. Um mês com 14 dias não entra.</li>
+<li><strong>Salário médio:</strong> some os salários brutos de 2025 e divida pelos meses trabalhados. O 13º e o terço de férias não entram nessa média.</li>
+<li><strong>Inscrição:</strong> os 5 anos contam do primeiro cadastro no PIS/Pasep, normalmente o do primeiro emprego.</li>
+</ul>
+
+<h2>Como o valor é calculado</h2>
+<p>O abono funciona como um 13º do governo, pago em fatias: cada mês trabalhado em 2025 vale 1/12 do salário mínimo de 2027, que é de R$ 1.743. A lei manda arredondar os centavos para cima.</p>
+<div class="tabela"><table>
+<tr><th>Meses</th><th>Valor</th><th>Meses</th><th>Valor</th></tr>
+<tr><td>1</td><td>R$ 146</td><td>7</td><td>R$ 1.017</td></tr>
+<tr><td>2</td><td>R$ 291</td><td>8</td><td>R$ 1.162</td></tr>
+<tr><td>3</td><td>R$ 436</td><td>9</td><td>R$ 1.308</td></tr>
+<tr><td>4</td><td>R$ 581</td><td>10</td><td>R$ 1.453</td></tr>
+<tr><td>5</td><td>R$ 727</td><td>11</td><td>R$ 1.598</td></tr>
+<tr><td>6</td><td>R$ 872</td><td>12</td><td>R$ 1.743</td></tr>
+</table></div>
+
+<h2>O limite de renda</h2>
+<p>A calculadora usa <strong>R$ 2.873,87</strong> de média mensal em 2025, que é o teto do ano anterior (R$ 2.766) corrigido pela inflação. Se a sua média ficou muito perto disso, trate o resultado como estimativa e confirme no app quando a consulta abrir, em <strong>5 de fevereiro de 2027</strong>.</p>
+
+<h2>Perguntas frequentes</h2>
+<h3>A calculadora garante que vou receber?</h3>
+<p>Não. Ela aplica as regras da lei ao que você digitou. O Ministério do Trabalho usa os dados que a empresa enviou. Se a empresa errou, veja <a href="/beneficios/abono-pis-nao-apareceu/">o que fazer quando o abono não aparece</a>.</p>
+<h3>Tive dois empregos em 2025. Como conto?</h3>
+<p>Some os meses dos dois, sem contar duas vezes o mesmo mês. Se os empregos foram ao mesmo tempo, os salários se somam na média.</p>
+<p class="fonte">Fontes: <a href="https://www.planalto.gov.br/ccivil_03/leis/l7998.htm" rel="nofollow">Lei nº 7.998/1990, art. 9º</a> (requisitos, meses e arredondamento); <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm" rel="nofollow">Decreto nº 13.219/2026</a> (salário mínimo); Resolução Codefat nº 1.032/2025 (calendário); <a href="https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/abono-salarial" rel="nofollow">Ministério do Trabalho</a>.</p>

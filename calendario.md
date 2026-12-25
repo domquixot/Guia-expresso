@@ -1,13 +1,13 @@
-# Calendário de posts diários (1 por dia)
-Marque [x] quando publicar. A rotina pega o primeiro [ ] que ainda faz sentido na data (assuntos com prazo têm prioridade).
+# Calendário de rascunhos (terça = guia novo, quinta = melhoria; publica só com o ok do Valadares, desde 25/12/2026)
+Marque [x] quando publicar. Prioridade: FGTS, abono PIS, rescisão e direitos do trabalhador. Tema em alta sozinho não basta.
 Ordem por data de procura (11/12/2026): temas com prazo perto primeiro; Restituição e Malha fina ficam para perto de maio, quando a procura cresce.
 
-Giro do mercado (toda sexta, editoria Mercado): publicados
+Giro do mercado (sexta, editoria Mercado): PAUSADO desde 25/12/2026. Publicados:
 
 ## ★ Prioridade: série saque-aniversário (pedido do Valadares, 15/12). Publicar nos próximos dias; cada post linka /fgts/saque-aniversario/ (e o post atual ganha link de volta).
-- [x] 2026-12-16 ★ fgts/como-sacar-saque-aniversario · Como sacar o saque-aniversário: passo a passo no app, prazo e conta (autor: redacao)
+- [x] 2026-12-16 ★ fgts/como-sacar-saque-aniversario (juntado a fgts/saque-aniversario em 25/12) · Como sacar o saque-aniversário: passo a passo no app, prazo e conta (autor: redacao)
 - [x] 2026-12-17 ★ fgts/saque-aniversario-vale-a-pena · Saque-aniversário vale a pena? Para quem compensa aderir (autor: joao)
-- [x] 2026-12-18 ★ fgts/saque-aniversario-demissao · Saque-aniversário e demissão: o que acontece com o FGTS e a multa (autor: redacao)
+- [x] 2026-12-18 ★ fgts/saque-aniversario-demissao (juntado a fgts/saque-aniversario em 25/12) · Saque-aniversário e demissão: o que acontece com o FGTS e a multa (autor: redacao)
 ## ★ Prioridade: abono PIS (pedido do Valadares, 17/12). Depois da série saque-aniversário; cada post linka /beneficios/abono-pis/ (e ele ganha link de volta).
 - [x] 2026-12-19 ★ beneficios/abono-pis-calendario-2027 · Calendário do abono PIS 2027: datas por mês de nascimento e valor (autor: redacao; se o oficial não saiu, previsão marcada como previsão)
 - [x] 2026-12-20 ★ beneficios/abono-pis-nao-apareceu · Abono PIS não apareceu na Carteira Digital: motivos e como resolver (autor: redacao)

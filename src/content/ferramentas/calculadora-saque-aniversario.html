@@ -1,0 +1,65 @@
+<!--
+titulo: Calculadora do saque-aniversário do FGTS
+titulo_seo: Calculadora do saque-aniversário do FGTS: quanto recebo e quanto fica preso | Guia Expresso
+descricao: Informe o saldo do FGTS e veja quanto sai por ano, quanto você deixaria de sacar numa demissão e como o saldo evolui em 5 anos. Grátis e sem cadastro.
+data: 2026-12-25
+tipo: ferramenta
+autor: redacao
+relacionados: /fgts/saque-aniversario/,/fgts/saque-aniversario-vale-a-pena/,/fgts/como-consultar-saldo/
+-->
+<div class="ferramenta">
+<form id="sa-form" novalidate>
+  <div class="campos">
+    <div class="campo"><label for="sa-total">Saldo de todas as contas do FGTS (R$)</label><input id="sa-total" inputmode="decimal" autocomplete="off" value="8.000"></div>
+    <div class="campo"><label for="sa-atual">Desse total, quanto é do emprego atual (R$)</label><input id="sa-atual" inputmode="decimal" autocomplete="off" value="8.000"></div>
+    <div class="campo"><label for="sa-salario">Salário bruto (R$), para a projeção</label><input id="sa-salario" inputmode="decimal" autocomplete="off" value="2.500"></div>
+  </div>
+  <button class="btn-calc" type="submit">Calcular</button>
+</form>
+<div class="resultado" id="sa-res" hidden aria-live="polite">
+  <div class="res-rotulo">Você sacaria neste ano</div>
+  <div class="res-grande" id="sa-saque">–</div>
+  <p class="res-extra" id="sa-conta"></p>
+  <div class="tabela-ferr"><table id="sa-demissao"></table></div>
+  <p class="res-extra" id="sa-dif"></p>
+  <details><summary>Ver a projeção de 5 anos</summary><div class="tabela-ferr"><table id="sa-anos"></table></div></details>
+</div>
+</div>
+<!--fim-ferramenta-->
+
+<h2>Como usar</h2>
+<ol>
+<li><strong>Saldo de todas as contas:</strong> some os saldos que aparecem no app FGTS, inclusive de empregos antigos. É sobre essa soma que a tabela é aplicada.</li>
+<li><strong>Saldo do emprego atual:</strong> é o que você poderia sacar se fosse demitido no saque-rescisão. As contas antigas ficam de fora dessa parte.</li>
+<li><strong>Salário:</strong> serve só para projetar os próximos anos. Sem ele, a projeção considera que não entram depósitos.</li>
+</ol>
+
+<h2>O que a conta mostra</h2>
+<p>A calculadora põe os dois lados da troca na mesma balança. De um lado, o dinheiro que sai todo ano. Do outro, o que você deixaria de receber de uma vez se perdesse o emprego hoje.</p>
+<p>Com R$ 8.000 de saldo, por exemplo, o saque do ano é de R$ 2.250 (20% mais R$ 650). Numa demissão sem justa causa, quem está no saque-rescisão levaria R$ 8.000 de saldo e R$ 3.200 de multa. Quem está no saque-aniversário levaria só a multa. A diferença no dia da demissão é de <strong>R$ 8.000</strong>.</p>
+
+<h2>Tabela usada</h2>
+<div class="tabela"><table>
+<tr><th>Saldo total</th><th>Alíquota</th><th>Parcela adicional</th></tr>
+<tr><td>Até R$ 500</td><td>50%</td><td>—</td></tr>
+<tr><td>R$ 500,01 a R$ 1.000</td><td>40%</td><td>R$ 50</td></tr>
+<tr><td>R$ 1.000,01 a R$ 5.000</td><td>30%</td><td>R$ 150</td></tr>
+<tr><td>R$ 5.000,01 a R$ 10.000</td><td>20%</td><td>R$ 650</td></tr>
+<tr><td>R$ 10.000,01 a R$ 15.000</td><td>15%</td><td>R$ 1.150</td></tr>
+<tr><td>R$ 15.000,01 a R$ 20.000</td><td>10%</td><td>R$ 1.900</td></tr>
+<tr><td>Acima de R$ 20.000</td><td>5%</td><td>R$ 2.900</td></tr>
+</table></div>
+
+<h2>O que a simulação não considera</h2>
+<ul>
+<li><strong>Multa exata:</strong> os 40% incidem sobre tudo o que a empresa depositou, corrigido. Se você já sacou parte do dinheiro, a multa real é maior que a mostrada aqui.</li>
+<li><strong>Antecipação:</strong> se você antecipou parcelas com um banco, parte do saldo está bloqueada e o saque do ano vai para o banco.</li>
+<li><strong>Rendimento extra:</strong> a projeção usa 3% ao ano e depósitos de 8% sobre 13º e férias. A TR e a distribuição de lucros do FGTS, que variam, ficam de fora.</li>
+</ul>
+
+<h2>Perguntas frequentes</h2>
+<h3>Por que o valor do app pode ser diferente?</h3>
+<p>Porque o saldo usado é o da data do débito, no mês do seu aniversário. Até lá entram novos depósitos e correção.</p>
+<h3>O dinheiro que fica preso é perdido?</h3>
+<p>Não. Ele continua seu, rende no FGTS e pode ser usado em outras situações, como casa própria e aposentadoria.</p>
+<p class="fonte">Fonte: <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13932.htm" rel="nofollow">Lei nº 13.932/2019</a> (art. 20-D da Lei nº 8.036/1990 e tabela do anexo).</p>

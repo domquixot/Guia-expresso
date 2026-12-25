@@ -80,6 +80,12 @@ async function cotacoes(request, ctx) {
 
 const OFICIAL = "guiaexpresso.com.br";
 
+// Páginas juntadas a outras: endereço antigo -> novo (301).
+const MOVIDAS = {
+  "/fgts/como-sacar-saque-aniversario/": "/fgts/saque-aniversario/",
+  "/fgts/saque-aniversario-demissao/": "/fgts/saque-aniversario/",
+};
+
 // Endereço oficial: https://guiaexpresso.com.br/caminho/ (com barra final nas páginas).
 function enderecoOficial(url) {
   const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
@@ -88,6 +94,7 @@ function enderecoOficial(url) {
   const ultimo = caminho.split("/").pop();
   if (ultimo && !ultimo.includes(".")) caminho += "/";
   caminho = caminho.replace(/\/{2,}/g, "/");
+  caminho = MOVIDAS[caminho] || caminho;
   if (url.hostname === OFICIAL && url.protocol === "https:" && caminho === url.pathname) return null;
   return "https://" + OFICIAL + caminho + url.search;
 }
