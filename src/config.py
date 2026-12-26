@@ -34,7 +34,7 @@ SITE = {
     },
     "autor_padrao": "redacao",
     "autor_por_categoria": {"imposto-de-renda": "joao", "mercado": "joao", "credito": "joao"},
-    # Ordem das "Mais lidas" / consultas rápidas (temas que mais vendem anúncio primeiro)
+    # Ordem dos "Guias principais" e atalhos: escolha da redação, não é ranking de leitura
     "destaques": [
         "/beneficios/abono-pis/",
         "/beneficios/valores-a-receber/",
@@ -46,22 +46,24 @@ SITE = {
     ],
 }
 
+# "menu": False = editoria ainda com 1 post: fica fora do menu, da home e do sitemap (o post continua no ar).
+# Tire o campo quando a editoria tiver 3 posts ou mais.
 # Categorias (nichos). Para ligar o 2º nicho, mude "ativo" de tecnologia para True.
 CATEGORIAS = [
     {"slug": "fgts", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "🏦", "nome": "FGTS", "nicho": "financas", "ativo": True,
      "descricao": "Saldo, saque-aniversário, saque-rescisão e todas as situações em que você pode sacar o FGTS."},
-    {"slug": "seguro-desemprego", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "☂️", "nome": "Seguro-desemprego", "nicho": "financas", "ativo": True,
+    {"slug": "seguro-desemprego", "menu": False, "cores": ["#6b2f40", "#4a1f2c"], "emoji": "☂️", "nome": "Seguro-desemprego", "nicho": "financas", "ativo": True,
      "descricao": "Quem tem direito, quantas parcelas, valores e como dar entrada no seguro-desemprego."},
     {"slug": "beneficios", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "💰", "nome": "Benefícios", "nicho": "financas", "ativo": True,
      "descricao": "Bolsa Família, CadÚnico, BPC, PIS/Pasep, valores a receber e outros benefícios."},
-    {"slug": "imposto-de-renda", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "🦁", "nome": "Imposto de Renda", "nicho": "financas", "ativo": True,
+    {"slug": "imposto-de-renda", "menu": False, "cores": ["#6b2f40", "#4a1f2c"], "emoji": "🦁", "nome": "Imposto de Renda", "nicho": "financas", "ativo": True,
      "descricao": "Quem declara, restituição, malha fina e deduções do Imposto de Renda."},
     {"slug": "direitos", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "⚖️", "nome": "Direitos do trabalhador", "nicho": "financas", "ativo": True,
      "descricao": "Rescisão, férias, 13º salário e direitos de quem trabalha com carteira assinada."},
     # 2º nicho (desligado até ter conteúdo)
     {"slug": "mercado", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "📈", "nome": "Mercado", "nicho": "financas", "ativo": True,
      "descricao": "Giro semanal do mercado: Ibovespa, dólar, juros, inflação e o que isso muda no seu bolso."},
-    {"slug": "credito", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "💳", "nome": "Crédito e dívidas", "nicho": "financas", "ativo": True,
+    {"slug": "credito", "menu": False, "cores": ["#6b2f40", "#4a1f2c"], "emoji": "💳", "nome": "Crédito e dívidas", "nicho": "financas", "ativo": True,
      "descricao": "Cartão de crédito, empréstimos, juros e como sair das dívidas, com contas simples."},
     {"slug": "tecnologia", "cores": ["#6b2f40", "#4a1f2c"], "emoji": "📱", "nome": "Tecnologia", "nicho": "tecnologia", "ativo": False,
      "descricao": "Reviews e comparativos de projetores, fones, mouses, teclados e notebooks."},
