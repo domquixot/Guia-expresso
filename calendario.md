@@ -33,7 +33,7 @@ Giro do mercado (sexta, editoria Mercado): PAUSADO desde 25/12/2026. Publicados:
 - [ ] fgts/saque-rescisao · Saque-rescisão do FGTS: prazo e como pedir
 - [ ] seguro-desemprego/como-dar-entrada · Seguro-desemprego: como dar entrada pelo app
 - [ ] seguro-desemprego/quantas-parcelas-valor · Seguro-desemprego: quantas parcelas e valor
-- [ ] direitos/aviso-previo · Aviso prévio trabalhado e indenizado
+- [~] 2026-12-29 rascunho (PR) direitos/aviso-previo · Aviso prévio trabalhado e indenizado
 - [ ] beneficios/pe-de-meia · Pé-de-Meia: quem recebe e calendário
 - [ ] beneficios/cadunico-como-se-inscrever · CadÚnico: como se inscrever e atualizar
 - [ ] beneficios/bpc-loas-quem-tem-direito · BPC/LOAS: quem tem direito e como pedir
